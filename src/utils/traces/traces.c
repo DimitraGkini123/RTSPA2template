@@ -2,11 +2,12 @@
 #include "task.h"
 #include "semphr.h"
 #include "utils/traces/traces.h"
+#include "pico/platform.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 
-int32_t logArray[MAX_LOG_SIZE][3];
+int32_t logArray[MAX_LOG_SIZE][4];
 volatile uint32_t logIndex = 0;
 SemaphoreHandle_t logMutex = NULL;
 SemaphoreHandle_t logSemaphore = NULL;
@@ -24,9 +25,11 @@ void logEvent(uint32_t taskNum, EventType event, uint32_t timestamp)
     }
     if (logIndex < MAX_LOG_SIZE){
         if (xSemaphoreTake(logMutex, portMAX_DELAY) == pdTRUE) {
+            int core = get_core_num();
             logArray[logIndex][0] = taskNum;
             logArray[logIndex][1] = event;
             logArray[logIndex][2] = timestamp; 
+            logArray[logIndex][3] = core;  // Store the core number in the log array
 
             logIndex++;  // Increment the log index 
             xSemaphoreGive(logMutex);
@@ -92,6 +95,6 @@ void initLogger() {
         resetLogger();
         xSemaphoreGive(logMutex);
     }
-    xTaskCreate(vLoggingTask, "Logging Task", 8192, NULL, 1, NULL);
+    xTaskCreate(vLoggingTask, "Logging Task", 8192, NULL, configMAX_PRIORITIES - 1, NULL);
     printf("Logging task created\n");
 }
