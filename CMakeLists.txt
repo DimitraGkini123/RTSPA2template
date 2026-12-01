@@ -31,7 +31,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
-include("$ENV{FREERTOS_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake")
+set(FREERTOS_KERNEL_PATH "${CMAKE_CURRENT_LIST_DIR}/third_party/FreeRTOS-Kernel")
+include("${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake")
 
 # set project name
 # must be the same name as the source file!
