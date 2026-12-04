@@ -22,21 +22,28 @@
 #include "utils/delay.h"
 
 
-//define the deadlines 
-#define TASK1_PERIOD pdMS_TO_TICKS(200)
+// Periods and relative deadlines
+#define TASK1_PERIOD pdMS_TO_TICKS(50)
 #define TASK2_PERIOD pdMS_TO_TICKS(100)
 #define TASK3_PERIOD pdMS_TO_TICKS(200)
-#define TASK4_PERIOD pdMS_TO_TICKS(100)
+#define TASK4_PERIOD pdMS_TO_TICKS(400)
 
-#define TASK1_DEADLINE pdMS_TO_TICKS(200)
-#define TASK2_DEADLINE pdMS_TO_TICKS(100)
-#define TASK3_DEADLINE pdMS_TO_TICKS(100)
-#define TASK4_DEADLINE pdMS_TO_TICKS(200)
+#define TASK1_DEADLINE pdMS_TO_TICKS(45)
+#define TASK2_DEADLINE pdMS_TO_TICKS(35)
+#define TASK3_DEADLINE pdMS_TO_TICKS(85)
+#define TASK4_DEADLINE pdMS_TO_TICKS(180)
 
-#define TASK1_WCET pdMS_TO_TICKS(30)
-#define TASK2_WCET pdMS_TO_TICKS(15)
-#define TASK3_WCET pdMS_TO_TICKS(30)
-#define TASK4_WCET pdMS_TO_TICKS(15)
+// CPU budgets in milliseconds
+#define TASK1_WCET 10
+#define TASK2_WCET 15
+#define TASK3_WCET 40
+#define TASK4_WCET 20
+
+// priorities
+#define TASK1_PRIORITY 4
+#define TASK2_PRIORITY 5
+#define TASK3_PRIORITY 3
+#define TASK4_PRIORITY 2
 
 
 void Task1( void *pvParameters){
@@ -119,11 +126,10 @@ int main() {
         printf("Wi-Fi init failed");
         return -1;
     }   
-    //create our tasks with the priorities
-    xTaskCreate(Task1, "Task1", 8192, NULL, 2, NULL);
-    xTaskCreate(Task2, "Task2", 8192, NULL, 3, NULL);
-    xTaskCreate(Task3, "Task3", 8192, NULL, 3, NULL);
-    xTaskCreate(Task4, "Task4", 8192, NULL, 2, NULL);
+    xTaskCreate(Task1, "Task1", 8192, NULL, TASK1_PRIORITY, NULL);
+    xTaskCreate(Task2, "Task2", 8192, NULL, TASK2_PRIORITY, NULL);
+    xTaskCreate(Task3, "Task3", 8192, NULL, TASK3_PRIORITY, NULL);
+    xTaskCreate(Task4, "Task4", 8192, NULL, TASK4_PRIORITY, NULL);
 
     initLogger();
     vTaskStartScheduler();
