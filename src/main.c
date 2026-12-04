@@ -122,8 +122,8 @@ int main() {
     //create our tasks with the priorities
     xTaskCreate(Task1, "Task1", 8192, NULL, 2, NULL);
     xTaskCreate(Task2, "Task2", 8192, NULL, 3, NULL);
-    xTaskCreate(Task3, "Task3", 8192, NULL, 2, NULL);
-    xTaskCreate(Task4, "Task4", 8192, NULL, 4, NULL);
+    xTaskCreate(Task3, "Task3", 8192, NULL, 3, NULL);
+    xTaskCreate(Task4, "Task4", 8192, NULL, 2, NULL);
 
     initLogger();
     vTaskStartScheduler();
