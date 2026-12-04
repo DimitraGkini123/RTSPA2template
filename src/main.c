@@ -40,8 +40,8 @@
 #define TASK4_WCET 20
 
 // priorities
-#define TASK1_PRIORITY 4
-#define TASK2_PRIORITY 5
+#define TASK1_PRIORITY 5
+#define TASK2_PRIORITY 4
 #define TASK3_PRIORITY 3
 #define TASK4_PRIORITY 2
 
