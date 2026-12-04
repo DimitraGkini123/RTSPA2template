@@ -95,6 +95,6 @@ void initLogger() {
         resetLogger();
         xSemaphoreGive(logMutex);
     }
-    xTaskCreate(vLoggingTask, "Logging Task", 8192, NULL, configMAX_PRIORITIES - 1, NULL);
+    xTaskCreate(vLoggingTask, "Logging Task", 8192, NULL, 1, NULL);
     printf("Logging task created\n");
 }
