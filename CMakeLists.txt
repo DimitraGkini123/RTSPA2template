@@ -55,6 +55,7 @@ add_executable(${PROJECTNAME}
     src/utils/highPrioTask.c
     src/utils/delay.c
     src/utils/mlTask.c
+    src/utils/tiebreak.c
     )
 
 # Add this line to include the directory containing lwipopts.h
