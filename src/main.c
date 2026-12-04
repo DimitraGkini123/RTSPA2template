@@ -43,7 +43,7 @@ void Task1( void *pvParameters){
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK1_PERIOD;
-    xLastWakeTime = xTaskGetTickCount();
+    xLastWakeTime = 0;
     
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK1_DEADLINE;
@@ -60,7 +60,7 @@ void Task2( void *pvParameters){
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK2_PERIOD;
-    xLastWakeTime = xTaskGetTickCount();
+    xLastWakeTime = 0;
     
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK2_DEADLINE;
@@ -77,7 +77,7 @@ void Task3( void *pvParameters){
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK3_PERIOD;
-    xLastWakeTime = xTaskGetTickCount();
+    xLastWakeTime = 0;
     
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK3_DEADLINE;
@@ -94,7 +94,7 @@ void Task4( void *pvParameters){
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK4_PERIOD;
-    xLastWakeTime = xTaskGetTickCount();
+    xLastWakeTime = 0;
     
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK4_DEADLINE;
