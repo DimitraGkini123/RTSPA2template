@@ -47,6 +47,7 @@
 
 
 void Task1( void *pvParameters){
+    printf("Task 1 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK1_PERIOD;
@@ -64,6 +65,7 @@ void Task1( void *pvParameters){
 }
 
 void Task2( void *pvParameters){
+    printf("Task 2 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK2_PERIOD;
@@ -81,6 +83,7 @@ void Task2( void *pvParameters){
 }
 
 void Task3( void *pvParameters){
+    printf("Task 3 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK3_PERIOD;
@@ -98,6 +101,7 @@ void Task3( void *pvParameters){
 }
 
 void Task4( void *pvParameters){
+    printf("Task 4 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK4_PERIOD;
