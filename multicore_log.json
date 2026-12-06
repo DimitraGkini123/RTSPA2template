@@ -5,17 +5,19 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "B",
-    "ts": 1000,
+    "ts": 0,
     "args": {
       "job": 1,
-      "start_ms": 1,
-      "finish_ms": 12,
+      "start_ms": 0,
+      "finish_ms": 11,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 0,
       "deadline_ms": 45,
-      "response_ms": 12,
-      "wait_ms": 1,
-      "slack_ms": 33,
-      "release_source": "inferred"
+      "response_ms": 11,
+      "wait_ms": 0,
+      "slack_ms": 34,
+      "release_source": "logged"
     }
   },
   {
@@ -24,17 +26,19 @@
     "pid": "2",
     "tid": "task 2",
     "ph": "B",
-    "ts": 1000,
+    "ts": 0,
     "args": {
       "job": 1,
-      "start_ms": 1,
-      "finish_ms": 18,
+      "start_ms": 0,
+      "finish_ms": 17,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 0,
       "deadline_ms": 35,
-      "response_ms": 18,
-      "wait_ms": 1,
-      "slack_ms": 17,
-      "release_source": "inferred"
+      "response_ms": 17,
+      "wait_ms": 0,
+      "slack_ms": 18,
+      "release_source": "logged"
     }
   },
   {
@@ -43,7 +47,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 12000
+    "ts": 11000
   },
   {
     "name": "task 3",
@@ -51,17 +55,19 @@
     "pid": "3",
     "tid": "task 3",
     "ph": "B",
-    "ts": 12000,
+    "ts": 11000,
     "args": {
       "job": 1,
-      "start_ms": 12,
-      "finish_ms": 56,
+      "start_ms": 11,
+      "finish_ms": 54,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 0,
       "deadline_ms": 85,
-      "response_ms": 56,
-      "wait_ms": 12,
-      "slack_ms": 29,
-      "release_source": "inferred"
+      "response_ms": 54,
+      "wait_ms": 11,
+      "slack_ms": 31,
+      "release_source": "logged"
     }
   },
   {
@@ -70,7 +76,7 @@
     "pid": "2",
     "tid": "task 2",
     "ph": "E",
-    "ts": 18000
+    "ts": 17000
   },
   {
     "name": "task 4",
@@ -78,17 +84,19 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "B",
-    "ts": 19000,
+    "ts": 17000,
     "args": {
       "job": 1,
-      "start_ms": 19,
-      "finish_ms": 40,
+      "start_ms": 17,
+      "finish_ms": 38,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 0,
       "deadline_ms": 180,
-      "response_ms": 40,
-      "wait_ms": 19,
-      "slack_ms": 140,
-      "release_source": "inferred"
+      "response_ms": 38,
+      "wait_ms": 17,
+      "slack_ms": 142,
+      "release_source": "logged"
     }
   },
   {
@@ -97,7 +105,7 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "E",
-    "ts": 40000
+    "ts": 38000
   },
   {
     "name": "task 1",
@@ -109,13 +117,15 @@
     "args": {
       "job": 2,
       "start_ms": 50,
-      "finish_ms": 61,
+      "finish_ms": 60,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 50,
       "deadline_ms": 95,
-      "response_ms": 11,
+      "response_ms": 10,
       "wait_ms": 0,
-      "slack_ms": 34,
-      "release_source": "inferred"
+      "slack_ms": 35,
+      "release_source": "logged"
     }
   },
   {
@@ -124,7 +134,7 @@
     "pid": "3",
     "tid": "task 3",
     "ph": "E",
-    "ts": 56000
+    "ts": 54000
   },
   {
     "name": "task 1",
@@ -132,7 +142,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 61000
+    "ts": 60000
   },
   {
     "name": "task 1",
@@ -144,13 +154,15 @@
     "args": {
       "job": 3,
       "start_ms": 100,
-      "finish_ms": 110,
+      "finish_ms": 111,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 100,
       "deadline_ms": 145,
-      "response_ms": 10,
+      "response_ms": 11,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 34,
+      "release_source": "logged"
     }
   },
   {
@@ -163,13 +175,15 @@
     "args": {
       "job": 2,
       "start_ms": 100,
-      "finish_ms": 115,
+      "finish_ms": 116,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 100,
       "deadline_ms": 135,
-      "response_ms": 15,
+      "response_ms": 16,
       "wait_ms": 0,
-      "slack_ms": 20,
-      "release_source": "inferred"
+      "slack_ms": 19,
+      "release_source": "logged"
     }
   },
   {
@@ -178,7 +192,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 110000
+    "ts": 111000
   },
   {
     "name": "task 2",
@@ -186,7 +200,7 @@
     "pid": "2",
     "tid": "task 2",
     "ph": "E",
-    "ts": 115000
+    "ts": 116000
   },
   {
     "name": "task 1",
@@ -199,12 +213,14 @@
       "job": 4,
       "start_ms": 150,
       "finish_ms": 160,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 150,
       "deadline_ms": 195,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -226,12 +242,14 @@
       "job": 5,
       "start_ms": 200,
       "finish_ms": 210,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 200,
       "deadline_ms": 245,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -244,13 +262,15 @@
     "args": {
       "job": 3,
       "start_ms": 200,
-      "finish_ms": 216,
+      "finish_ms": 215,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 200,
       "deadline_ms": 235,
-      "response_ms": 16,
+      "response_ms": 15,
       "wait_ms": 0,
-      "slack_ms": 19,
-      "release_source": "inferred"
+      "slack_ms": 20,
+      "release_source": "logged"
     }
   },
   {
@@ -271,13 +291,15 @@
     "args": {
       "job": 2,
       "start_ms": 210,
-      "finish_ms": 251,
+      "finish_ms": 250,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 200,
       "deadline_ms": 285,
-      "response_ms": 51,
+      "response_ms": 50,
       "wait_ms": 10,
-      "slack_ms": 34,
-      "release_source": "inferred"
+      "slack_ms": 35,
+      "release_source": "logged"
     }
   },
   {
@@ -286,7 +308,15 @@
     "pid": "2",
     "tid": "task 2",
     "ph": "E",
-    "ts": 216000
+    "ts": 215000
+  },
+  {
+    "name": "task 3",
+    "cat": "task",
+    "pid": "3",
+    "tid": "task 3",
+    "ph": "E",
+    "ts": 250000
   },
   {
     "name": "task 1",
@@ -299,21 +329,15 @@
       "job": 6,
       "start_ms": 250,
       "finish_ms": 260,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 250,
       "deadline_ms": 295,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
-  },
-  {
-    "name": "task 3",
-    "cat": "task",
-    "pid": "3",
-    "tid": "task 3",
-    "ph": "E",
-    "ts": 251000
   },
   {
     "name": "task 1",
@@ -334,12 +358,14 @@
       "job": 7,
       "start_ms": 300,
       "finish_ms": 310,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 300,
       "deadline_ms": 345,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -353,12 +379,14 @@
       "job": 4,
       "start_ms": 300,
       "finish_ms": 316,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 300,
       "deadline_ms": 335,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -387,13 +415,15 @@
     "args": {
       "job": 8,
       "start_ms": 350,
-      "finish_ms": 360,
+      "finish_ms": 359,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 350,
       "deadline_ms": 395,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -402,7 +432,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 360000
+    "ts": 359000
   },
   {
     "name": "task 1",
@@ -415,12 +445,14 @@
       "job": 9,
       "start_ms": 400,
       "finish_ms": 410,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 400,
       "deadline_ms": 445,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -434,12 +466,14 @@
       "job": 5,
       "start_ms": 400,
       "finish_ms": 416,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 400,
       "deadline_ms": 435,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -461,12 +495,14 @@
       "job": 3,
       "start_ms": 410,
       "finish_ms": 454,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 400,
       "deadline_ms": 485,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -488,12 +524,14 @@
       "job": 2,
       "start_ms": 416,
       "finish_ms": 438,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 400,
       "deadline_ms": 580,
       "response_ms": 38,
       "wait_ms": 16,
       "slack_ms": 142,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -515,12 +553,14 @@
       "job": 10,
       "start_ms": 450,
       "finish_ms": 460,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 450,
       "deadline_ms": 495,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -550,12 +590,14 @@
       "job": 11,
       "start_ms": 500,
       "finish_ms": 510,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 500,
       "deadline_ms": 545,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -569,12 +611,14 @@
       "job": 6,
       "start_ms": 500,
       "finish_ms": 515,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 500,
       "deadline_ms": 535,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -604,12 +648,14 @@
       "job": 12,
       "start_ms": 550,
       "finish_ms": 560,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 550,
       "deadline_ms": 595,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -631,12 +677,14 @@
       "job": 13,
       "start_ms": 600,
       "finish_ms": 610,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 600,
       "deadline_ms": 645,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -650,12 +698,14 @@
       "job": 7,
       "start_ms": 600,
       "finish_ms": 616,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 600,
       "deadline_ms": 635,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -677,12 +727,14 @@
       "job": 4,
       "start_ms": 610,
       "finish_ms": 651,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 600,
       "deadline_ms": 685,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -704,12 +756,14 @@
       "job": 14,
       "start_ms": 650,
       "finish_ms": 660,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 650,
       "deadline_ms": 695,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -739,12 +793,14 @@
       "job": 15,
       "start_ms": 700,
       "finish_ms": 710,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 700,
       "deadline_ms": 745,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -758,12 +814,14 @@
       "job": 8,
       "start_ms": 700,
       "finish_ms": 716,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 700,
       "deadline_ms": 735,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -792,13 +850,15 @@
     "args": {
       "job": 16,
       "start_ms": 750,
-      "finish_ms": 760,
+      "finish_ms": 759,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 750,
       "deadline_ms": 795,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -807,7 +867,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 760000
+    "ts": 759000
   },
   {
     "name": "task 1",
@@ -820,12 +880,14 @@
       "job": 17,
       "start_ms": 800,
       "finish_ms": 810,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 800,
       "deadline_ms": 845,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -839,12 +901,14 @@
       "job": 9,
       "start_ms": 800,
       "finish_ms": 816,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 800,
       "deadline_ms": 835,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -866,12 +930,14 @@
       "job": 5,
       "start_ms": 810,
       "finish_ms": 854,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 800,
       "deadline_ms": 885,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -893,12 +959,14 @@
       "job": 3,
       "start_ms": 816,
       "finish_ms": 837,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 800,
       "deadline_ms": 980,
       "response_ms": 37,
       "wait_ms": 16,
       "slack_ms": 143,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -920,12 +988,14 @@
       "job": 18,
       "start_ms": 850,
       "finish_ms": 860,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 850,
       "deadline_ms": 895,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -955,12 +1025,14 @@
       "job": 19,
       "start_ms": 900,
       "finish_ms": 910,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 900,
       "deadline_ms": 945,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -974,12 +1046,14 @@
       "job": 10,
       "start_ms": 900,
       "finish_ms": 915,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 900,
       "deadline_ms": 935,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1009,12 +1083,14 @@
       "job": 20,
       "start_ms": 950,
       "finish_ms": 960,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 950,
       "deadline_ms": 995,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1036,12 +1112,14 @@
       "job": 21,
       "start_ms": 1000,
       "finish_ms": 1010,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1000,
       "deadline_ms": 1045,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1055,12 +1133,14 @@
       "job": 11,
       "start_ms": 1000,
       "finish_ms": 1016,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1000,
       "deadline_ms": 1035,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1082,12 +1162,14 @@
       "job": 6,
       "start_ms": 1010,
       "finish_ms": 1051,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1000,
       "deadline_ms": 1085,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1109,12 +1191,14 @@
       "job": 22,
       "start_ms": 1050,
       "finish_ms": 1060,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1050,
       "deadline_ms": 1095,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1144,12 +1228,14 @@
       "job": 23,
       "start_ms": 1100,
       "finish_ms": 1110,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1100,
       "deadline_ms": 1145,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1163,12 +1249,14 @@
       "job": 12,
       "start_ms": 1100,
       "finish_ms": 1116,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1100,
       "deadline_ms": 1135,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1197,13 +1285,15 @@
     "args": {
       "job": 24,
       "start_ms": 1150,
-      "finish_ms": 1160,
+      "finish_ms": 1159,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1150,
       "deadline_ms": 1195,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -1212,7 +1302,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 1160000
+    "ts": 1159000
   },
   {
     "name": "task 1",
@@ -1225,12 +1315,14 @@
       "job": 25,
       "start_ms": 1200,
       "finish_ms": 1210,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1200,
       "deadline_ms": 1245,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1244,12 +1336,14 @@
       "job": 13,
       "start_ms": 1200,
       "finish_ms": 1216,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1200,
       "deadline_ms": 1235,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1271,12 +1365,14 @@
       "job": 7,
       "start_ms": 1210,
       "finish_ms": 1254,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1200,
       "deadline_ms": 1285,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1297,13 +1393,15 @@
     "args": {
       "job": 4,
       "start_ms": 1216,
-      "finish_ms": 1237,
+      "finish_ms": 1238,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1200,
       "deadline_ms": 1380,
-      "response_ms": 37,
+      "response_ms": 38,
       "wait_ms": 16,
-      "slack_ms": 143,
-      "release_source": "inferred"
+      "slack_ms": 142,
+      "release_source": "logged"
     }
   },
   {
@@ -1312,7 +1410,7 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "E",
-    "ts": 1237000
+    "ts": 1238000
   },
   {
     "name": "task 1",
@@ -1325,12 +1423,14 @@
       "job": 26,
       "start_ms": 1250,
       "finish_ms": 1260,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1250,
       "deadline_ms": 1295,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1360,12 +1460,14 @@
       "job": 27,
       "start_ms": 1300,
       "finish_ms": 1310,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1300,
       "deadline_ms": 1345,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1379,12 +1481,14 @@
       "job": 14,
       "start_ms": 1300,
       "finish_ms": 1315,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1300,
       "deadline_ms": 1335,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1414,12 +1518,14 @@
       "job": 28,
       "start_ms": 1350,
       "finish_ms": 1360,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1350,
       "deadline_ms": 1395,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1441,12 +1547,14 @@
       "job": 29,
       "start_ms": 1400,
       "finish_ms": 1410,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1400,
       "deadline_ms": 1445,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1460,12 +1568,14 @@
       "job": 15,
       "start_ms": 1400,
       "finish_ms": 1416,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1400,
       "deadline_ms": 1435,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1487,12 +1597,14 @@
       "job": 8,
       "start_ms": 1410,
       "finish_ms": 1451,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1400,
       "deadline_ms": 1485,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1514,12 +1626,14 @@
       "job": 30,
       "start_ms": 1450,
       "finish_ms": 1460,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1450,
       "deadline_ms": 1495,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1549,12 +1663,14 @@
       "job": 31,
       "start_ms": 1500,
       "finish_ms": 1510,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1500,
       "deadline_ms": 1545,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1568,12 +1684,14 @@
       "job": 16,
       "start_ms": 1500,
       "finish_ms": 1516,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1500,
       "deadline_ms": 1535,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1602,13 +1720,15 @@
     "args": {
       "job": 32,
       "start_ms": 1550,
-      "finish_ms": 1560,
+      "finish_ms": 1559,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1550,
       "deadline_ms": 1595,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -1617,7 +1737,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 1560000
+    "ts": 1559000
   },
   {
     "name": "task 1",
@@ -1630,12 +1750,14 @@
       "job": 33,
       "start_ms": 1600,
       "finish_ms": 1610,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1600,
       "deadline_ms": 1645,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1649,12 +1771,14 @@
       "job": 17,
       "start_ms": 1600,
       "finish_ms": 1616,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1600,
       "deadline_ms": 1635,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1676,12 +1800,14 @@
       "job": 9,
       "start_ms": 1610,
       "finish_ms": 1654,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1600,
       "deadline_ms": 1685,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1703,12 +1829,14 @@
       "job": 5,
       "start_ms": 1616,
       "finish_ms": 1637,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1600,
       "deadline_ms": 1780,
       "response_ms": 37,
       "wait_ms": 16,
       "slack_ms": 143,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1730,12 +1858,14 @@
       "job": 34,
       "start_ms": 1650,
       "finish_ms": 1660,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1650,
       "deadline_ms": 1695,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1765,12 +1895,14 @@
       "job": 35,
       "start_ms": 1700,
       "finish_ms": 1710,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1700,
       "deadline_ms": 1745,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1784,12 +1916,14 @@
       "job": 18,
       "start_ms": 1700,
       "finish_ms": 1715,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1700,
       "deadline_ms": 1735,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1819,12 +1953,14 @@
       "job": 36,
       "start_ms": 1750,
       "finish_ms": 1760,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1750,
       "deadline_ms": 1795,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1846,12 +1982,14 @@
       "job": 37,
       "start_ms": 1800,
       "finish_ms": 1810,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1800,
       "deadline_ms": 1845,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1865,12 +2003,14 @@
       "job": 19,
       "start_ms": 1800,
       "finish_ms": 1816,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1800,
       "deadline_ms": 1835,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1892,12 +2032,14 @@
       "job": 10,
       "start_ms": 1810,
       "finish_ms": 1851,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1800,
       "deadline_ms": 1885,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1919,12 +2061,14 @@
       "job": 38,
       "start_ms": 1850,
       "finish_ms": 1860,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1850,
       "deadline_ms": 1895,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1954,12 +2098,14 @@
       "job": 39,
       "start_ms": 1900,
       "finish_ms": 1910,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1900,
       "deadline_ms": 1945,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -1973,12 +2119,14 @@
       "job": 20,
       "start_ms": 1900,
       "finish_ms": 1916,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 1900,
       "deadline_ms": 1935,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2007,13 +2155,15 @@
     "args": {
       "job": 40,
       "start_ms": 1950,
-      "finish_ms": 1960,
+      "finish_ms": 1959,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 1950,
       "deadline_ms": 1995,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -2022,7 +2172,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 1960000
+    "ts": 1959000
   },
   {
     "name": "task 1",
@@ -2035,12 +2185,14 @@
       "job": 41,
       "start_ms": 2000,
       "finish_ms": 2010,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2000,
       "deadline_ms": 2045,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2054,12 +2206,14 @@
       "job": 21,
       "start_ms": 2000,
       "finish_ms": 2016,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2000,
       "deadline_ms": 2035,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2081,12 +2235,14 @@
       "job": 11,
       "start_ms": 2010,
       "finish_ms": 2054,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2000,
       "deadline_ms": 2085,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2107,13 +2263,15 @@
     "args": {
       "job": 6,
       "start_ms": 2016,
-      "finish_ms": 2037,
+      "finish_ms": 2038,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2000,
       "deadline_ms": 2180,
-      "response_ms": 37,
+      "response_ms": 38,
       "wait_ms": 16,
-      "slack_ms": 143,
-      "release_source": "inferred"
+      "slack_ms": 142,
+      "release_source": "logged"
     }
   },
   {
@@ -2122,7 +2280,7 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "E",
-    "ts": 2037000
+    "ts": 2038000
   },
   {
     "name": "task 1",
@@ -2135,12 +2293,14 @@
       "job": 42,
       "start_ms": 2050,
       "finish_ms": 2060,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2050,
       "deadline_ms": 2095,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2170,12 +2330,14 @@
       "job": 43,
       "start_ms": 2100,
       "finish_ms": 2110,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2100,
       "deadline_ms": 2145,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2189,12 +2351,14 @@
       "job": 22,
       "start_ms": 2100,
       "finish_ms": 2115,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2100,
       "deadline_ms": 2135,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2224,12 +2388,14 @@
       "job": 44,
       "start_ms": 2150,
       "finish_ms": 2160,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2150,
       "deadline_ms": 2195,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2251,12 +2417,14 @@
       "job": 45,
       "start_ms": 2200,
       "finish_ms": 2210,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2200,
       "deadline_ms": 2245,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2270,12 +2438,14 @@
       "job": 23,
       "start_ms": 2200,
       "finish_ms": 2216,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2200,
       "deadline_ms": 2235,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2297,12 +2467,14 @@
       "job": 12,
       "start_ms": 2210,
       "finish_ms": 2251,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2200,
       "deadline_ms": 2285,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2324,12 +2496,14 @@
       "job": 46,
       "start_ms": 2250,
       "finish_ms": 2260,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2250,
       "deadline_ms": 2295,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2359,12 +2533,14 @@
       "job": 47,
       "start_ms": 2300,
       "finish_ms": 2310,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2300,
       "deadline_ms": 2345,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2378,12 +2554,14 @@
       "job": 24,
       "start_ms": 2300,
       "finish_ms": 2316,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2300,
       "deadline_ms": 2335,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2412,13 +2590,15 @@
     "args": {
       "job": 48,
       "start_ms": 2350,
-      "finish_ms": 2360,
+      "finish_ms": 2359,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2350,
       "deadline_ms": 2395,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -2427,7 +2607,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 2360000
+    "ts": 2359000
   },
   {
     "name": "task 1",
@@ -2440,12 +2620,14 @@
       "job": 49,
       "start_ms": 2400,
       "finish_ms": 2410,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2400,
       "deadline_ms": 2445,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2459,12 +2641,14 @@
       "job": 25,
       "start_ms": 2400,
       "finish_ms": 2416,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2400,
       "deadline_ms": 2435,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2486,12 +2670,14 @@
       "job": 13,
       "start_ms": 2410,
       "finish_ms": 2454,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2400,
       "deadline_ms": 2485,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2513,12 +2699,14 @@
       "job": 7,
       "start_ms": 2416,
       "finish_ms": 2437,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2400,
       "deadline_ms": 2580,
       "response_ms": 37,
       "wait_ms": 16,
       "slack_ms": 143,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2540,12 +2728,14 @@
       "job": 50,
       "start_ms": 2450,
       "finish_ms": 2460,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2450,
       "deadline_ms": 2495,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2575,12 +2765,14 @@
       "job": 51,
       "start_ms": 2500,
       "finish_ms": 2510,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2500,
       "deadline_ms": 2545,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2594,12 +2786,14 @@
       "job": 26,
       "start_ms": 2500,
       "finish_ms": 2515,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2500,
       "deadline_ms": 2535,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2629,12 +2823,14 @@
       "job": 52,
       "start_ms": 2550,
       "finish_ms": 2560,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2550,
       "deadline_ms": 2595,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2656,12 +2852,14 @@
       "job": 53,
       "start_ms": 2600,
       "finish_ms": 2610,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2600,
       "deadline_ms": 2645,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2675,12 +2873,14 @@
       "job": 27,
       "start_ms": 2600,
       "finish_ms": 2616,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2600,
       "deadline_ms": 2635,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2702,12 +2902,14 @@
       "job": 14,
       "start_ms": 2610,
       "finish_ms": 2651,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2600,
       "deadline_ms": 2685,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2729,12 +2931,14 @@
       "job": 54,
       "start_ms": 2650,
       "finish_ms": 2660,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2650,
       "deadline_ms": 2695,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2764,12 +2968,14 @@
       "job": 55,
       "start_ms": 2700,
       "finish_ms": 2710,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2700,
       "deadline_ms": 2745,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2783,12 +2989,14 @@
       "job": 28,
       "start_ms": 2700,
       "finish_ms": 2716,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2700,
       "deadline_ms": 2735,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2817,13 +3025,15 @@
     "args": {
       "job": 56,
       "start_ms": 2750,
-      "finish_ms": 2760,
+      "finish_ms": 2759,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2750,
       "deadline_ms": 2795,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -2832,7 +3042,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 2760000
+    "ts": 2759000
   },
   {
     "name": "task 1",
@@ -2845,12 +3055,14 @@
       "job": 57,
       "start_ms": 2800,
       "finish_ms": 2810,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2800,
       "deadline_ms": 2845,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2864,12 +3076,14 @@
       "job": 29,
       "start_ms": 2800,
       "finish_ms": 2816,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2800,
       "deadline_ms": 2835,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2891,12 +3105,14 @@
       "job": 15,
       "start_ms": 2810,
       "finish_ms": 2854,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2800,
       "deadline_ms": 2885,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2917,13 +3133,15 @@
     "args": {
       "job": 8,
       "start_ms": 2816,
-      "finish_ms": 2837,
+      "finish_ms": 2838,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2800,
       "deadline_ms": 2980,
-      "response_ms": 37,
+      "response_ms": 38,
       "wait_ms": 16,
-      "slack_ms": 143,
-      "release_source": "inferred"
+      "slack_ms": 142,
+      "release_source": "logged"
     }
   },
   {
@@ -2932,7 +3150,7 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "E",
-    "ts": 2837000
+    "ts": 2838000
   },
   {
     "name": "task 1",
@@ -2945,12 +3163,14 @@
       "job": 58,
       "start_ms": 2850,
       "finish_ms": 2860,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2850,
       "deadline_ms": 2895,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2980,12 +3200,14 @@
       "job": 59,
       "start_ms": 2900,
       "finish_ms": 2910,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2900,
       "deadline_ms": 2945,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -2999,12 +3221,14 @@
       "job": 30,
       "start_ms": 2900,
       "finish_ms": 2915,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 2900,
       "deadline_ms": 2935,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3034,12 +3258,14 @@
       "job": 60,
       "start_ms": 2950,
       "finish_ms": 2960,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 2950,
       "deadline_ms": 2995,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3061,12 +3287,14 @@
       "job": 61,
       "start_ms": 3000,
       "finish_ms": 3010,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3000,
       "deadline_ms": 3045,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3080,12 +3308,14 @@
       "job": 31,
       "start_ms": 3000,
       "finish_ms": 3016,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3000,
       "deadline_ms": 3035,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3107,12 +3337,14 @@
       "job": 16,
       "start_ms": 3010,
       "finish_ms": 3051,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3000,
       "deadline_ms": 3085,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3134,12 +3366,14 @@
       "job": 62,
       "start_ms": 3050,
       "finish_ms": 3060,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3050,
       "deadline_ms": 3095,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3169,12 +3403,14 @@
       "job": 63,
       "start_ms": 3100,
       "finish_ms": 3110,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3100,
       "deadline_ms": 3145,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3188,12 +3424,14 @@
       "job": 32,
       "start_ms": 3100,
       "finish_ms": 3116,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3100,
       "deadline_ms": 3135,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3222,13 +3460,15 @@
     "args": {
       "job": 64,
       "start_ms": 3150,
-      "finish_ms": 3160,
+      "finish_ms": 3159,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3150,
       "deadline_ms": 3195,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -3237,7 +3477,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 3160000
+    "ts": 3159000
   },
   {
     "name": "task 1",
@@ -3250,12 +3490,14 @@
       "job": 65,
       "start_ms": 3200,
       "finish_ms": 3210,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3200,
       "deadline_ms": 3245,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3269,12 +3511,14 @@
       "job": 33,
       "start_ms": 3200,
       "finish_ms": 3216,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3200,
       "deadline_ms": 3235,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3296,12 +3540,14 @@
       "job": 17,
       "start_ms": 3210,
       "finish_ms": 3254,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3200,
       "deadline_ms": 3285,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3323,12 +3569,14 @@
       "job": 9,
       "start_ms": 3216,
       "finish_ms": 3237,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3200,
       "deadline_ms": 3380,
       "response_ms": 37,
       "wait_ms": 16,
       "slack_ms": 143,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3350,12 +3598,14 @@
       "job": 66,
       "start_ms": 3250,
       "finish_ms": 3260,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3250,
       "deadline_ms": 3295,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3385,12 +3635,14 @@
       "job": 67,
       "start_ms": 3300,
       "finish_ms": 3310,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3300,
       "deadline_ms": 3345,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3404,12 +3656,14 @@
       "job": 34,
       "start_ms": 3300,
       "finish_ms": 3315,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3300,
       "deadline_ms": 3335,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3439,12 +3693,14 @@
       "job": 68,
       "start_ms": 3350,
       "finish_ms": 3360,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3350,
       "deadline_ms": 3395,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3466,12 +3722,14 @@
       "job": 69,
       "start_ms": 3400,
       "finish_ms": 3410,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3400,
       "deadline_ms": 3445,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3485,12 +3743,14 @@
       "job": 35,
       "start_ms": 3400,
       "finish_ms": 3416,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3400,
       "deadline_ms": 3435,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3512,12 +3772,14 @@
       "job": 18,
       "start_ms": 3410,
       "finish_ms": 3451,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3400,
       "deadline_ms": 3485,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3539,12 +3801,14 @@
       "job": 70,
       "start_ms": 3450,
       "finish_ms": 3460,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3450,
       "deadline_ms": 3495,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3574,12 +3838,14 @@
       "job": 71,
       "start_ms": 3500,
       "finish_ms": 3510,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3500,
       "deadline_ms": 3545,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3593,12 +3859,14 @@
       "job": 36,
       "start_ms": 3500,
       "finish_ms": 3516,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3500,
       "deadline_ms": 3535,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3627,13 +3895,15 @@
     "args": {
       "job": 72,
       "start_ms": 3550,
-      "finish_ms": 3560,
+      "finish_ms": 3559,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3550,
       "deadline_ms": 3595,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -3642,7 +3912,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 3560000
+    "ts": 3559000
   },
   {
     "name": "task 1",
@@ -3655,12 +3925,14 @@
       "job": 73,
       "start_ms": 3600,
       "finish_ms": 3610,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3600,
       "deadline_ms": 3645,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3674,12 +3946,14 @@
       "job": 37,
       "start_ms": 3600,
       "finish_ms": 3616,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3600,
       "deadline_ms": 3635,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3701,12 +3975,14 @@
       "job": 19,
       "start_ms": 3610,
       "finish_ms": 3654,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3600,
       "deadline_ms": 3685,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3727,13 +4003,15 @@
     "args": {
       "job": 10,
       "start_ms": 3616,
-      "finish_ms": 3637,
+      "finish_ms": 3638,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3600,
       "deadline_ms": 3780,
-      "response_ms": 37,
+      "response_ms": 38,
       "wait_ms": 16,
-      "slack_ms": 143,
-      "release_source": "inferred"
+      "slack_ms": 142,
+      "release_source": "logged"
     }
   },
   {
@@ -3742,7 +4020,7 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "E",
-    "ts": 3637000
+    "ts": 3638000
   },
   {
     "name": "task 1",
@@ -3755,12 +4033,14 @@
       "job": 74,
       "start_ms": 3650,
       "finish_ms": 3660,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3650,
       "deadline_ms": 3695,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3790,12 +4070,14 @@
       "job": 75,
       "start_ms": 3700,
       "finish_ms": 3710,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3700,
       "deadline_ms": 3745,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3809,12 +4091,14 @@
       "job": 38,
       "start_ms": 3700,
       "finish_ms": 3715,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3700,
       "deadline_ms": 3735,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3844,12 +4128,14 @@
       "job": 76,
       "start_ms": 3750,
       "finish_ms": 3760,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3750,
       "deadline_ms": 3795,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3871,12 +4157,14 @@
       "job": 77,
       "start_ms": 3800,
       "finish_ms": 3810,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3800,
       "deadline_ms": 3845,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3890,12 +4178,14 @@
       "job": 39,
       "start_ms": 3800,
       "finish_ms": 3816,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3800,
       "deadline_ms": 3835,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3917,12 +4207,14 @@
       "job": 20,
       "start_ms": 3810,
       "finish_ms": 3851,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3800,
       "deadline_ms": 3885,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3944,12 +4236,14 @@
       "job": 78,
       "start_ms": 3850,
       "finish_ms": 3860,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3850,
       "deadline_ms": 3895,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3979,12 +4273,14 @@
       "job": 79,
       "start_ms": 3900,
       "finish_ms": 3910,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3900,
       "deadline_ms": 3945,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -3998,12 +4294,14 @@
       "job": 40,
       "start_ms": 3900,
       "finish_ms": 3916,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 3900,
       "deadline_ms": 3935,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4032,13 +4330,15 @@
     "args": {
       "job": 80,
       "start_ms": 3950,
-      "finish_ms": 3960,
+      "finish_ms": 3959,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 3950,
       "deadline_ms": 3995,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -4047,7 +4347,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 3960000
+    "ts": 3959000
   },
   {
     "name": "task 1",
@@ -4060,12 +4360,14 @@
       "job": 81,
       "start_ms": 4000,
       "finish_ms": 4010,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4000,
       "deadline_ms": 4045,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4079,12 +4381,14 @@
       "job": 41,
       "start_ms": 4000,
       "finish_ms": 4016,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4000,
       "deadline_ms": 4035,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4106,12 +4410,14 @@
       "job": 21,
       "start_ms": 4010,
       "finish_ms": 4054,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4000,
       "deadline_ms": 4085,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4133,12 +4439,14 @@
       "job": 11,
       "start_ms": 4016,
       "finish_ms": 4037,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4000,
       "deadline_ms": 4180,
       "response_ms": 37,
       "wait_ms": 16,
       "slack_ms": 143,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4160,12 +4468,14 @@
       "job": 82,
       "start_ms": 4050,
       "finish_ms": 4060,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4050,
       "deadline_ms": 4095,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4195,12 +4505,14 @@
       "job": 83,
       "start_ms": 4100,
       "finish_ms": 4110,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4100,
       "deadline_ms": 4145,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4214,12 +4526,14 @@
       "job": 42,
       "start_ms": 4100,
       "finish_ms": 4115,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4100,
       "deadline_ms": 4135,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4249,12 +4563,14 @@
       "job": 84,
       "start_ms": 4150,
       "finish_ms": 4160,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4150,
       "deadline_ms": 4195,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4276,12 +4592,14 @@
       "job": 85,
       "start_ms": 4200,
       "finish_ms": 4210,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4200,
       "deadline_ms": 4245,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4295,12 +4613,14 @@
       "job": 43,
       "start_ms": 4200,
       "finish_ms": 4216,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4200,
       "deadline_ms": 4235,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4322,12 +4642,14 @@
       "job": 22,
       "start_ms": 4210,
       "finish_ms": 4251,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4200,
       "deadline_ms": 4285,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4349,12 +4671,14 @@
       "job": 86,
       "start_ms": 4250,
       "finish_ms": 4260,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4250,
       "deadline_ms": 4295,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4384,12 +4708,14 @@
       "job": 87,
       "start_ms": 4300,
       "finish_ms": 4310,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4300,
       "deadline_ms": 4345,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4403,12 +4729,14 @@
       "job": 44,
       "start_ms": 4300,
       "finish_ms": 4316,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4300,
       "deadline_ms": 4335,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4437,13 +4765,15 @@
     "args": {
       "job": 88,
       "start_ms": 4350,
-      "finish_ms": 4360,
+      "finish_ms": 4359,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4350,
       "deadline_ms": 4395,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -4452,7 +4782,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 4360000
+    "ts": 4359000
   },
   {
     "name": "task 1",
@@ -4465,12 +4795,14 @@
       "job": 89,
       "start_ms": 4400,
       "finish_ms": 4410,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4400,
       "deadline_ms": 4445,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4484,12 +4816,14 @@
       "job": 45,
       "start_ms": 4400,
       "finish_ms": 4416,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4400,
       "deadline_ms": 4435,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4511,12 +4845,14 @@
       "job": 23,
       "start_ms": 4410,
       "finish_ms": 4454,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4400,
       "deadline_ms": 4485,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4537,13 +4873,15 @@
     "args": {
       "job": 12,
       "start_ms": 4416,
-      "finish_ms": 4437,
+      "finish_ms": 4438,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4400,
       "deadline_ms": 4580,
-      "response_ms": 37,
+      "response_ms": 38,
       "wait_ms": 16,
-      "slack_ms": 143,
-      "release_source": "inferred"
+      "slack_ms": 142,
+      "release_source": "logged"
     }
   },
   {
@@ -4552,7 +4890,7 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "E",
-    "ts": 4437000
+    "ts": 4438000
   },
   {
     "name": "task 1",
@@ -4565,12 +4903,14 @@
       "job": 90,
       "start_ms": 4450,
       "finish_ms": 4460,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4450,
       "deadline_ms": 4495,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4600,12 +4940,14 @@
       "job": 91,
       "start_ms": 4500,
       "finish_ms": 4510,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4500,
       "deadline_ms": 4545,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4619,12 +4961,14 @@
       "job": 46,
       "start_ms": 4500,
       "finish_ms": 4515,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4500,
       "deadline_ms": 4535,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4654,12 +4998,14 @@
       "job": 92,
       "start_ms": 4550,
       "finish_ms": 4560,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4550,
       "deadline_ms": 4595,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4681,12 +5027,14 @@
       "job": 93,
       "start_ms": 4600,
       "finish_ms": 4610,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4600,
       "deadline_ms": 4645,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4700,12 +5048,14 @@
       "job": 47,
       "start_ms": 4600,
       "finish_ms": 4616,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4600,
       "deadline_ms": 4635,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4727,12 +5077,14 @@
       "job": 24,
       "start_ms": 4610,
       "finish_ms": 4651,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4600,
       "deadline_ms": 4685,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4754,12 +5106,14 @@
       "job": 94,
       "start_ms": 4650,
       "finish_ms": 4660,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4650,
       "deadline_ms": 4695,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4789,12 +5143,14 @@
       "job": 95,
       "start_ms": 4700,
       "finish_ms": 4710,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4700,
       "deadline_ms": 4745,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4808,12 +5164,14 @@
       "job": 48,
       "start_ms": 4700,
       "finish_ms": 4716,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4700,
       "deadline_ms": 4735,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4842,13 +5200,15 @@
     "args": {
       "job": 96,
       "start_ms": 4750,
-      "finish_ms": 4760,
+      "finish_ms": 4759,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4750,
       "deadline_ms": 4795,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -4857,7 +5217,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 4760000
+    "ts": 4759000
   },
   {
     "name": "task 1",
@@ -4870,12 +5230,14 @@
       "job": 97,
       "start_ms": 4800,
       "finish_ms": 4810,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4800,
       "deadline_ms": 4845,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4889,12 +5251,14 @@
       "job": 49,
       "start_ms": 4800,
       "finish_ms": 4816,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4800,
       "deadline_ms": 4835,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4916,12 +5280,14 @@
       "job": 25,
       "start_ms": 4810,
       "finish_ms": 4854,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4800,
       "deadline_ms": 4885,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4943,12 +5309,14 @@
       "job": 13,
       "start_ms": 4816,
       "finish_ms": 4837,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4800,
       "deadline_ms": 4980,
       "response_ms": 37,
       "wait_ms": 16,
       "slack_ms": 143,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -4970,12 +5338,14 @@
       "job": 98,
       "start_ms": 4850,
       "finish_ms": 4860,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4850,
       "deadline_ms": 4895,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5005,12 +5375,14 @@
       "job": 99,
       "start_ms": 4900,
       "finish_ms": 4910,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4900,
       "deadline_ms": 4945,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5024,12 +5396,14 @@
       "job": 50,
       "start_ms": 4900,
       "finish_ms": 4915,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 4900,
       "deadline_ms": 4935,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5059,12 +5433,14 @@
       "job": 100,
       "start_ms": 4950,
       "finish_ms": 4960,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 4950,
       "deadline_ms": 4995,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5086,12 +5462,14 @@
       "job": 101,
       "start_ms": 5000,
       "finish_ms": 5010,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5000,
       "deadline_ms": 5045,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5105,12 +5483,14 @@
       "job": 51,
       "start_ms": 5000,
       "finish_ms": 5016,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5000,
       "deadline_ms": 5035,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5132,12 +5512,14 @@
       "job": 26,
       "start_ms": 5010,
       "finish_ms": 5051,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5000,
       "deadline_ms": 5085,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5159,12 +5541,14 @@
       "job": 102,
       "start_ms": 5050,
       "finish_ms": 5060,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5050,
       "deadline_ms": 5095,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5194,12 +5578,14 @@
       "job": 103,
       "start_ms": 5100,
       "finish_ms": 5110,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5100,
       "deadline_ms": 5145,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5213,12 +5599,14 @@
       "job": 52,
       "start_ms": 5100,
       "finish_ms": 5116,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5100,
       "deadline_ms": 5135,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5247,13 +5635,15 @@
     "args": {
       "job": 104,
       "start_ms": 5150,
-      "finish_ms": 5160,
+      "finish_ms": 5159,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5150,
       "deadline_ms": 5195,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -5262,7 +5652,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 5160000
+    "ts": 5159000
   },
   {
     "name": "task 1",
@@ -5275,12 +5665,14 @@
       "job": 105,
       "start_ms": 5200,
       "finish_ms": 5210,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5200,
       "deadline_ms": 5245,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5294,12 +5686,14 @@
       "job": 53,
       "start_ms": 5200,
       "finish_ms": 5216,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5200,
       "deadline_ms": 5235,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5321,12 +5715,14 @@
       "job": 27,
       "start_ms": 5210,
       "finish_ms": 5254,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5200,
       "deadline_ms": 5285,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5347,13 +5743,15 @@
     "args": {
       "job": 14,
       "start_ms": 5216,
-      "finish_ms": 5237,
+      "finish_ms": 5238,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5200,
       "deadline_ms": 5380,
-      "response_ms": 37,
+      "response_ms": 38,
       "wait_ms": 16,
-      "slack_ms": 143,
-      "release_source": "inferred"
+      "slack_ms": 142,
+      "release_source": "logged"
     }
   },
   {
@@ -5362,7 +5760,7 @@
     "pid": "4",
     "tid": "task 4",
     "ph": "E",
-    "ts": 5237000
+    "ts": 5238000
   },
   {
     "name": "task 1",
@@ -5375,12 +5773,14 @@
       "job": 106,
       "start_ms": 5250,
       "finish_ms": 5260,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5250,
       "deadline_ms": 5295,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5410,12 +5810,14 @@
       "job": 107,
       "start_ms": 5300,
       "finish_ms": 5310,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5300,
       "deadline_ms": 5345,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5429,12 +5831,14 @@
       "job": 54,
       "start_ms": 5300,
       "finish_ms": 5315,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5300,
       "deadline_ms": 5335,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5464,12 +5868,14 @@
       "job": 108,
       "start_ms": 5350,
       "finish_ms": 5360,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5350,
       "deadline_ms": 5395,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5491,12 +5897,14 @@
       "job": 109,
       "start_ms": 5400,
       "finish_ms": 5410,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5400,
       "deadline_ms": 5445,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5510,12 +5918,14 @@
       "job": 55,
       "start_ms": 5400,
       "finish_ms": 5416,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5400,
       "deadline_ms": 5435,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5537,12 +5947,14 @@
       "job": 28,
       "start_ms": 5410,
       "finish_ms": 5451,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5400,
       "deadline_ms": 5485,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5564,12 +5976,14 @@
       "job": 110,
       "start_ms": 5450,
       "finish_ms": 5460,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5450,
       "deadline_ms": 5495,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5599,12 +6013,14 @@
       "job": 111,
       "start_ms": 5500,
       "finish_ms": 5510,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5500,
       "deadline_ms": 5545,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5618,12 +6034,14 @@
       "job": 56,
       "start_ms": 5500,
       "finish_ms": 5516,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5500,
       "deadline_ms": 5535,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5652,13 +6070,15 @@
     "args": {
       "job": 112,
       "start_ms": 5550,
-      "finish_ms": 5560,
+      "finish_ms": 5559,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5550,
       "deadline_ms": 5595,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -5667,7 +6087,7 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 5560000
+    "ts": 5559000
   },
   {
     "name": "task 1",
@@ -5680,12 +6100,14 @@
       "job": 113,
       "start_ms": 5600,
       "finish_ms": 5610,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5600,
       "deadline_ms": 5645,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5699,12 +6121,14 @@
       "job": 57,
       "start_ms": 5600,
       "finish_ms": 5616,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5600,
       "deadline_ms": 5635,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5726,12 +6150,14 @@
       "job": 29,
       "start_ms": 5610,
       "finish_ms": 5654,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5600,
       "deadline_ms": 5685,
       "response_ms": 54,
       "wait_ms": 10,
       "slack_ms": 31,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5753,12 +6179,14 @@
       "job": 15,
       "start_ms": 5616,
       "finish_ms": 5637,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5600,
       "deadline_ms": 5780,
       "response_ms": 37,
       "wait_ms": 16,
       "slack_ms": 143,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5780,12 +6208,14 @@
       "job": 114,
       "start_ms": 5650,
       "finish_ms": 5660,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5650,
       "deadline_ms": 5695,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5815,12 +6245,14 @@
       "job": 115,
       "start_ms": 5700,
       "finish_ms": 5710,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5700,
       "deadline_ms": 5745,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5834,12 +6266,14 @@
       "job": 58,
       "start_ms": 5700,
       "finish_ms": 5715,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5700,
       "deadline_ms": 5735,
       "response_ms": 15,
       "wait_ms": 0,
       "slack_ms": 20,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5869,12 +6303,14 @@
       "job": 116,
       "start_ms": 5750,
       "finish_ms": 5760,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5750,
       "deadline_ms": 5795,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5896,12 +6332,14 @@
       "job": 117,
       "start_ms": 5800,
       "finish_ms": 5810,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5800,
       "deadline_ms": 5845,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5915,12 +6353,14 @@
       "job": 59,
       "start_ms": 5800,
       "finish_ms": 5816,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5800,
       "deadline_ms": 5835,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5942,12 +6382,14 @@
       "job": 30,
       "start_ms": 5810,
       "finish_ms": 5851,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5800,
       "deadline_ms": 5885,
       "response_ms": 51,
       "wait_ms": 10,
       "slack_ms": 34,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -5969,12 +6411,14 @@
       "job": 118,
       "start_ms": 5850,
       "finish_ms": 5860,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5850,
       "deadline_ms": 5895,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -6004,12 +6448,14 @@
       "job": 119,
       "start_ms": 5900,
       "finish_ms": 5910,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5900,
       "deadline_ms": 5945,
       "response_ms": 10,
       "wait_ms": 0,
       "slack_ms": 35,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -6023,12 +6469,14 @@
       "job": 60,
       "start_ms": 5900,
       "finish_ms": 5916,
+      "start_core": 0,
+      "finish_core": 0,
       "release_ms": 5900,
       "deadline_ms": 5935,
       "response_ms": 16,
       "wait_ms": 0,
       "slack_ms": 19,
-      "release_source": "inferred"
+      "release_source": "logged"
     }
   },
   {
@@ -6057,13 +6505,15 @@
     "args": {
       "job": 120,
       "start_ms": 5950,
-      "finish_ms": 5960,
+      "finish_ms": 5959,
+      "start_core": 1,
+      "finish_core": 1,
       "release_ms": 5950,
       "deadline_ms": 5995,
-      "response_ms": 10,
+      "response_ms": 9,
       "wait_ms": 0,
-      "slack_ms": 35,
-      "release_source": "inferred"
+      "slack_ms": 36,
+      "release_source": "logged"
     }
   },
   {
@@ -6072,60 +6522,6 @@
     "pid": "1",
     "tid": "task 1",
     "ph": "E",
-    "ts": 5960000
-  },
-  {
-    "name": "task 1",
-    "cat": "task",
-    "pid": "1",
-    "tid": "task 1",
-    "ph": "B",
-    "ts": 6000000,
-    "args": {
-      "job": 121,
-      "start_ms": 6000,
-      "finish_ms": 6036,
-      "release_ms": 6000,
-      "deadline_ms": 6045,
-      "response_ms": 36,
-      "wait_ms": 0,
-      "slack_ms": 9,
-      "release_source": "inferred"
-    }
-  },
-  {
-    "name": "task 1",
-    "cat": "task",
-    "pid": "1",
-    "tid": "task 1",
-    "ph": "E",
-    "ts": 6036000
-  },
-  {
-    "name": "task 1",
-    "cat": "task",
-    "pid": "1",
-    "tid": "task 1",
-    "ph": "B",
-    "ts": 6050000,
-    "args": {
-      "job": 122,
-      "start_ms": 6050,
-      "finish_ms": 6084,
-      "release_ms": 6050,
-      "deadline_ms": 6095,
-      "response_ms": 34,
-      "wait_ms": 0,
-      "slack_ms": 11,
-      "release_source": "inferred"
-    }
-  },
-  {
-    "name": "task 1",
-    "cat": "task",
-    "pid": "1",
-    "tid": "task 1",
-    "ph": "E",
-    "ts": 6084000
+    "ts": 5959000
   }
 ]
