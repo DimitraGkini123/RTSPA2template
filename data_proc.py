@@ -52,17 +52,12 @@ def read_events(path, first_dump):
                 raise ValueError(f"{path}:{line_no}: {exc}") from exc
 
 
-def metadata(pid, tid, kind, name):
-    return dict(pid=pid, tid=tid, ph="M", name=kind + "_name", args={"name": name})
-
-
-def convert(path, pid, label, first_dump=False, task_names=None):
-    events = [metadata(pid, 0, "process", label)]
+def convert(path, label, first_dump=False, task_names=None, *, comparison=False):
+    events = []
     active = {}
     counts = defaultdict(int)
     responses = defaultdict(list)
     legacy = False
-    seen_cores = set()
     for event in read_events(path, first_dump):
         task = event.task
         if event.begin:
@@ -90,39 +85,25 @@ def convert(path, pid, label, first_dump=False, task_names=None):
         if release is not None and (release > start.time or deadline < release):
             raise ValueError(f"{path}: invalid release or deadline for task {task}")
 
-        # Each task gets a lane. A job can finish on a different core after migration.
-        tid = pid * 1000 + task
-        if not counts[task]:
-            name = (task_names or {}).get(task) or f"Task {task}"
-            events.append(metadata(pid, tid, "thread", name))
         counts[task] += 1
         args = {"job": counts[task], "start_ms": start.time, "finish_ms": event.time}
         if start.core is not None:
             args.update(start_core=start.core, finish_core=event.core)
-            for point, action in ((start, "start"), (event, "finish")):
-                core_tid = pid * 1000 + 900 + point.core
-                if point.core not in seen_cores:
-                    seen_cores.add(point.core)
-                    events.append(metadata(pid, core_tid, "thread", f"Core {point.core} events"))
-                events.append(dict(pid=pid, tid=core_tid, ph="I", s="t", cat="boundary",
-                                   name=f"T{task} {action}", ts=1000 * point.time,
-                                   args={"job": counts[task], "core": point.core}))
-        name = f"T{task} job {counts[task]}"
         if release is not None:
             response = event.time - release
             responses[task].append((response, event.time > deadline))
             args.update(release_ms=release, deadline_ms=deadline, response_ms=response,
                         wait_ms=start.time - release, slack_ms=deadline - event.time,
                         release_source="inferred" if start.release is None else "logged")
-            name += f" · R={response} ms"
-            if event.time > deadline:
-                name += " · LATE"
-            if start.time > release:
-                events.append(dict(pid=pid, tid=tid, ph="X", cat="wait", name="Waiting to start",
-                                   ts=1000 * release, dur=1000 * (start.time - release), args=args))
-        # This interval includes any preemption. Job boundaries cannot locate context switches.
-        events.append(dict(pid=pid, tid=tid, ph="X", cat="job", name=name,
-                           ts=1000 * start.time, dur=1000 * (event.time - start.time), args=args))
+
+        # Match the template's task rows. Keep both ends together even across a migration.
+        pid = str((task_names or {}).get(task) or task)
+        if comparison:
+            pid = f"{label} {pid}"
+        name = f"task {task}"
+        track = dict(name=name, cat="task", pid=pid, tid=name)
+        events.append(dict(**track, ph="B", ts=start.time * 1000, args=args))
+        events.append(dict(**track, ph="E", ts=event.time * 1000))
 
     if active:
         print(f"{path}: omitted unfinished jobs for tasks {sorted(active)}", file=sys.stderr)
@@ -143,10 +124,10 @@ def process(input_path: Path, output_path: Path, task_names=None, *, baseline=No
         raise ValueError("choose a separate JSON output path")
     events = []
     if baseline:
-        events.extend(convert(baseline, 1, "Single-core RM", first_dump, task_names))
+        events.extend(convert(baseline, "Single-core RM", first_dump, task_names, comparison=True))
     label = "Dual-core RM" if baseline else input_path.stem
-    events.extend(convert(input_path, 2, label, first_dump, task_names))
-    events.sort(key=lambda e: e.get("ts", -1))
+    events.extend(convert(input_path, label, first_dump, task_names, comparison=bool(baseline)))
+    events.sort(key=lambda e: e["ts"])
     output_path.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
