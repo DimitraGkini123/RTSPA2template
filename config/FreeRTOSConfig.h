@@ -44,6 +44,7 @@
 //#include "semphr.h"
 
 /* Scheduler Related */
+#define configUSE_PASSIVE_IDLE_HOOK             0
 #define configUSE_PREEMPTION                    1
 #define configUSE_TIME_SLICING                  0
 #define configUSE_TICKLESS_IDLE                 0
@@ -99,7 +100,7 @@
 #define configTIMER_TASK_STACK_DEPTH            1024
 
 /* SMP port only */
-#define configNUMBER_OF_CORES                   1
+#define configNUMBER_OF_CORES                   2
 
 /* RP2040 specific */
 #define configSUPPORT_PICO_SYNC_INTEROP         1

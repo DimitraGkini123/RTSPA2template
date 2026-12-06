@@ -11,7 +11,6 @@
 #include <stdint.h>
 #include "FreeRTOS.h"
 #include "task.h"
-#include "utils/mlTask.h"
 
 // Pico W devices use a GPIO on the WIFI chip for the LED,
 // so when building for Pico W, CYW43_WL_GPIO_LED_PIN will be defined
@@ -20,202 +19,100 @@
 #endif
 
 #include "utils/traces/traces.h"
-#include "utils/highPrioTask.h"
 #include "utils/delay.h"
 
 
-//define the deadlines 
-#define TIMEKEEPING_DEADLINE pdMS_TO_TICKS(100)
-#define DISPLAY_DEADLINE     pdMS_TO_TICKS(100)
-#define INPUT_DEADLINE       pdMS_TO_TICKS(50)
+// Periods and relative deadlines
+#define TASK1_PERIOD pdMS_TO_TICKS(50)
+#define TASK2_PERIOD pdMS_TO_TICKS(100)
+#define TASK3_PERIOD pdMS_TO_TICKS(200)
+#define TASK4_PERIOD pdMS_TO_TICKS(400)
 
-typedef enum state {
-    CLEARED,
-    RUNNING,
-    PAUSED
-} state;
+#define TASK1_DEADLINE pdMS_TO_TICKS(45)
+#define TASK2_DEADLINE pdMS_TO_TICKS(35)
+#define TASK3_DEADLINE pdMS_TO_TICKS(85)
+#define TASK4_DEADLINE pdMS_TO_TICKS(180)
 
-state sw_state = CLEARED;
+// CPU budgets in milliseconds
+#define TASK1_WCET 10
+#define TASK2_WCET 15
+#define TASK3_WCET 40
+#define TASK4_WCET 20
 
-uint32_t count = 0;
-
-typedef struct {
-    uint32_t met;  //met deadlines
-    uint32_t missed; //missed deadlines
-} Deadlines;
-
-static Deadlines timekeepingtask = {0,0};
-static Deadlines displaytask = {0,0};
-static Deadlines inputtask = {0,0};
-
-void countDeadlines ( Deadlines *statistics, TickType_t deadline ){
-    TickType_t now = xTaskGetTickCount();
-
-     if ((int32_t)(now - deadline) > 0) {
-        statistics->missed++;
-    } else {
-        statistics->met++;
-    }
-}
-
-//we should print the deadlines only when it is cleared or paused
-void printDeadlines(void) {
-    printf("\n--- Deadline Statistics ---\n");
-
-    printf("Timekeeping: Met = %lu, Missed = %lu\n",
-           (unsigned long)timekeepingtask.met,
-           (unsigned long)timekeepingtask.missed);
-
-    printf("Display: Met = %lu, Missed = %lu\n",
-           (unsigned long)displaytask.met,
-           (unsigned long)displaytask.missed);
-
-    printf("Input: Met = %lu, Missed = %lu\n",
-           (unsigned long)inputtask.met,
-           (unsigned long)inputtask.missed);
-}
+// priorities
+#define TASK1_PRIORITY 5
+#define TASK2_PRIORITY 4
+#define TASK3_PRIORITY 3
+#define TASK4_PRIORITY 2
 
 
-void vTimeKeeping(void *pvParameters) {
-    TickType_t xLastWakeTime = xTaskGetTickCount();
-    BaseType_t xWasDelayed;
-    const TickType_t xFrequency = pdMS_TO_TICKS(100); 
-    for (;;) {
-        TickType_t deadline = xLastWakeTime + TIMEKEEPING_DEADLINE;
-
-        logEvent(1, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        //printf("Task Input is running\n");
-        if (sw_state == RUNNING) {
-            count++;
-        }
-        else if (sw_state == CLEARED) {
-            count = 0;
-        }
-        busyDelay(pdMS_TO_TICKS(1));
-        logEvent(1, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-     
-        countDeadlines(&timekeepingtask, deadline);
-        
-        xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
-    }
-}
-
-
-
-void vInput(void *pvParameters) {
-
+void Task1( void *pvParameters){
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
-    const TickType_t xFrequency = pdMS_TO_TICKS(50);
-    xLastWakeTime = xTaskGetTickCount();
-
-    for (;;) {
-        TickType_t deadline = xLastWakeTime + INPUT_DEADLINE;
-        //printf("Task Input is running\n");
-        logEvent(2, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        int input_char;
-        //input_char = getchar();
-        input_char = getchar_timeout_us(0); //made it non-blobking
-        bool printStats = false;
-        if (input_char == ' '){
-            if (sw_state == CLEARED) {
-                sw_state = RUNNING;
-            }
-            else if (sw_state == RUNNING) {
-                sw_state = PAUSED;
-                printf("Paused at tick %lu, count %lu tenths\n",
-                       (unsigned long)xTaskGetTickCount(),
-                       (unsigned long)count);
-                printStats = true;
-            }
-            else if (  sw_state == PAUSED) {
-                sw_state = RUNNING;
-            }
-        }
-        else if ( input_char == 'r'){
-            if ( sw_state == PAUSED ){
-                sw_state = CLEARED;
-                printStats = true;
-            }
-        }
-        busyDelay(pdMS_TO_TICKS(1));
-        logEvent(2, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-
-        countDeadlines(&inputtask, deadline);
-        xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
-
-        if (printStats) {
-            printDeadlines();
-        }
-    }
-
-}
-
-void vDisplay(void *pvParameters) {
-    TickType_t xLastWakeTime;
-    BaseType_t xWasDelayed;
-    const TickType_t xFrequency = pdMS_TO_TICKS(100);
-    xLastWakeTime = xTaskGetTickCount();
+    const TickType_t xFrequency = TASK1_PERIOD;
+    xLastWakeTime = 0;
     
     for (;;) {
-        TickType_t deadline = xLastWakeTime + DISPLAY_DEADLINE;
+        TickType_t deadline = xLastWakeTime + TASK1_DEADLINE;
 
-        logEvent(3, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        printf("%d.%d\n", count / 10, count % 10);
-        busyDelay(pdMS_TO_TICKS(1));
-        logEvent(3, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        countDeadlines(&displaytask, deadline);
+        logEvent(1, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        busyDelay(TASK1_WCET);
+        logEvent(1, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
     }
 }
 
-
-/* void vCounter(void *pvParameters) {
+void Task2( void *pvParameters){
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
-    const uint32_t taskID = 99;
-    const TickType_t xFrequency = pdMS_TO_TICKS(100);
-    uint32_t counter = 0;
+    const TickType_t xFrequency = TASK2_PERIOD;
     xLastWakeTime = 0;
-    xWasDelayed = xTaskDelayUntil( &xLastWakeTime, pdMS_TO_TICKS(3500));  // 3.5 second wait from 0 (scheduler start) 
-    while (true) {
-        logEvent(taskID, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        printf("%" PRIu32 "\n", counter);
-        counter++;
-        busyDelay(pdMS_TO_TICKS(1));
-        logEvent(taskID, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        //vTaskDelay(xFrequency);
-        xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
-    }
-} */
+    
+    for (;;) {
+        TickType_t deadline = xLastWakeTime + TASK2_DEADLINE;
 
-// function that makes the LED blink
-/* void vLedBlink(void *pvParameters) {
+        logEvent(2, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        busyDelay(TASK2_WCET);
+        logEvent(2, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
+        
+    }
+}
+
+void Task3( void *pvParameters){
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
-    const uint32_t taskID = 1;
-    const TickType_t xFrequency = pdMS_TO_TICKS(2000);
-    xLastWakeTime = xTaskGetTickCount ();
+    const TickType_t xFrequency = TASK3_PERIOD;
+    xLastWakeTime = 0;
+    
     for (;;) {
-        // record the time at which the task started the execution of a job
-        logEvent(taskID, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        // switch the LED on
-        cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 1);
-        // busy wait for 200 ms
-        busyDelay(pdMS_TO_TICKS(200));
-        // switch the LED off
-        cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 0);
-        // busy wait for 200 ms
-        busyDelay(pdMS_TO_TICKS(200));
-        // record the time at which the task completed the execution of a job
-        logEvent(taskID, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        TickType_t deadline = xLastWakeTime + TASK3_DEADLINE;
+
+        logEvent(3, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        busyDelay(TASK3_WCET);
+        logEvent(3, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
-        // vTaskDelay(xFrequency);
+        
     }
-    // should never reach here
-    vTaskDelete(NULL);
-} */
+}
+
+void Task4( void *pvParameters){
+    TickType_t xLastWakeTime;
+    BaseType_t xWasDelayed;
+    const TickType_t xFrequency = TASK4_PERIOD;
+    xLastWakeTime = 0;
+    
+    for (;;) {
+        TickType_t deadline = xLastWakeTime + TASK4_DEADLINE;
+
+        logEvent(4, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        busyDelay(TASK4_WCET);
+        logEvent(4, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
+      
+    }
+}
 
 int main() {
     stdio_init_all();
@@ -229,19 +126,13 @@ int main() {
         printf("Wi-Fi init failed");
         return -1;
     }   
+    xTaskCreate(Task1, "Task1", 8192, NULL, TASK1_PRIORITY, NULL);
+    xTaskCreate(Task2, "Task2", 8192, NULL, TASK2_PRIORITY, NULL);
+    xTaskCreate(Task3, "Task3", 8192, NULL, TASK3_PRIORITY, NULL);
+    xTaskCreate(Task4, "Task4", 8192, NULL, TASK4_PRIORITY, NULL);
 
-    xTaskCreate(vInput, "vInput", 8192, NULL, 5, NULL);
-    xTaskCreate(vTimeKeeping, "vTimeKeeping", 8192, NULL, 4, NULL);
-    xTaskCreate(vDisplay, "vDisplay", 8192, NULL, 2, NULL);
     initLogger();
-    addMLTask();
-    // start the scheduler
     vTaskStartScheduler();
-    printf("Scheduler started\n");
-    /* for( ;; )
-    {
-        // should never reach here
-    } */
     return 0;
 }
 
