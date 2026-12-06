@@ -47,7 +47,6 @@
 
 
 void Task1( void *pvParameters){
-    printf("Task 1 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK1_PERIOD;
@@ -56,16 +55,15 @@ void Task1( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK1_DEADLINE;
 
-        logEvent(1, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(1, JOB_START, xLastWakeTime, deadline);
         busyDelay(TASK1_WCET);
-        logEvent(1, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(1, JOB_COMPLETION, xLastWakeTime, deadline);
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
     }
 }
 
 void Task2( void *pvParameters){
-    printf("Task 2 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK2_PERIOD;
@@ -74,16 +72,15 @@ void Task2( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK2_DEADLINE;
 
-        logEvent(2, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(2, JOB_START, xLastWakeTime, deadline);
         busyDelay(TASK2_WCET);
-        logEvent(2, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(2, JOB_COMPLETION, xLastWakeTime, deadline);
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
     }
 }
 
 void Task3( void *pvParameters){
-    printf("Task 3 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK3_PERIOD;
@@ -92,16 +89,15 @@ void Task3( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK3_DEADLINE;
 
-        logEvent(3, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(3, JOB_START, xLastWakeTime, deadline);
         busyDelay(TASK3_WCET);
-        logEvent(3, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(3, JOB_COMPLETION, xLastWakeTime, deadline);
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
     }
 }
 
 void Task4( void *pvParameters){
-    printf("Task 4 on core %u\n", (unsigned)get_core_num());
     TickType_t xLastWakeTime;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK4_PERIOD;
@@ -110,9 +106,9 @@ void Task4( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK4_DEADLINE;
 
-        logEvent(4, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(4, JOB_START, xLastWakeTime, deadline);
         busyDelay(TASK4_WCET);
-        logEvent(4, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        logJobEvent(4, JOB_COMPLETION, xLastWakeTime, deadline);
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
       
     }

@@ -1,213 +1,167 @@
-# Function to convert CSV data to the required JSON format with preemptions handled
-# The example for mat that is needed:
-# {
-#  "name": "task4",
-#  "cat": "task",
-#  "ph": "B",
-#  "pid": 4,
-#  "tid": "task4",
-#  "ts": 0
-# }
+"""Convert Pico job events to Perfetto and report observed RM response times.
 
+CSV columns: task,event,time_ms[,core[,release_ms,absolute_deadline_ms]].
+Legacy captures must begin at tick zero and contain every release for each task.
+"""
 import argparse
 import csv
+import json
+import sys
 from collections import defaultdict
-from collections.abc import Iterable, Iterator
 from pathlib import Path
-from typing import Literal, NamedTuple
+from typing import NamedTuple
 
-type Phase = Literal["B", "E"]
-
-
-class Log(NamedTuple):
-  """The format of a log"""
-
-  task_nr: int  # Task number
-  phase: Phase  # Begin or end of task
-  timestamp: int
-  core: int | None  # On which core the task was ran
+# Used only for old logs without scheduled release and deadline fields.
+# Values are (period, relative deadline) in ms for the Q4/Q5 workload.
+LEGACY_TIMING = {1: (50, 45), 2: (100, 35), 3: (200, 85), 4: (400, 180)}
 
 
-def extract_log(raw: list[str]) -> Log:
-  """Extract log from CSV reader output"""
-  length = len(raw)
-  with_core = length == 4
-
-  if length not in (3, 4):
-    raise ValueError(f"CSV row has {length} fields, expected 3 or 4")
-
-  raw_phase = int(raw[1])
-
-  if raw_phase not in (0, 1):
-    raise ValueError(f"CSV row raw phase is {raw_phase}, expected 0 or 1")
-
-  task_nr = int(raw[0])
-  phase = "B" if raw_phase == 1 else "E"
-  timestamp = int(raw[2])
-  core = int(raw[3]) if with_core else None
-
-  return Log(task_nr, phase, timestamp, core)
+class Event(NamedTuple):
+    task: int
+    begin: int
+    time: int
+    core: int | None = None
+    release: int | None = None
+    deadline: int | None = None
 
 
-def extract_raw(log: Log) -> list[str]:
-  """Extract CVS reader output from log"""
-  task_nr, phase, timestamp, core = log
-
-  raw = [str(task_nr), str(1 if phase == "B" else 0), str(timestamp)]
-
-  if core is not None:
-    raw.append(str(core))
-
-  return raw
-
-
-def is_zero_task(begin_task: Log, end_task: Log) -> bool:
-  """Filter out a task that begins and ends on the same timestamp"""
-  return (
-    begin_task.task_nr == end_task.task_nr
-    and begin_task.phase == "B"
-    and end_task.phase == "E"
-    and begin_task.timestamp == end_task.timestamp
-    and begin_task.core == end_task.core
-  )
-
-
-def preempt_logs_internal(logs: Iterable[Log]) -> Iterator[Log]:
-  # Stack to track the currently active task on top of the stack, and preempted tasks in the rest
-  active_tasks_per_core: defaultdict[int | None, list[int]] = defaultdict(list)
-
-  # Add lines to the logging to model preemption
-  previous_log: Log | None = None
-  for log in logs:
-    task_nr, phase, timestamp, core = log
-
-    # Sanity check on timestamp
-    if previous_log is not None:        
-      assert previous_log.timestamp <= timestamp, (
-        f"A task can not go back into time, previous timestamp {previous_log.timestamp} is not less than {timestamp}"
-      )
-    previous_log = log
-
-    active_tasks_nrs = active_tasks_per_core[core]
-
-    # If the logging mentions that a task begins ...
-    if phase == "B":
-      # ... we check if there's already a running task.
-      if active_tasks_nrs != []:
-        # If so, we need to add a line to preempt it.
-        running_task_nr = active_tasks_nrs[-1]
-
-        yield Log(running_task_nr, "E", timestamp, core)
-
-      # In any case, we add the new task.
-      active_tasks_nrs.append(task_nr)
-      yield log
-
-    # If the logging mentions that a task ends ...
-    elif phase == "E":
-      running_task_nr = active_tasks_nrs[-1]
-      # ... we check for sanity that it is actually the currently active task ...
-      if task_nr == running_task_nr:
-        # ..and then add it to the list and remove it from the active tasks.
-        yield log
-        active_tasks_nrs.pop()
-      else:
-        raise RuntimeError(f"""
-          ERROR: current ending task {task_nr}
-          is not the last active task {running_task_nr} in core {core}
-          (at timestamp ({timestamp})).
-        """)
-
-      # If there is an active task left (due to preemption) ...
-      if active_tasks_nrs != []:
-        # ... we should restart it.
-        ready_task_nr = active_tasks_nrs[-1]
-        yield Log(ready_task_nr, "B", timestamp, core)
-
-  # Quickly end each task running
-  for core in active_tasks_per_core:
-    active_tasks_nrs = active_tasks_per_core[core]
-    last_timestamp = (previous_log.timestamp if previous_log is not None else 0) + 1
-
-    # End the last running task
-    if active_tasks_nrs != []:
-      running_task_nr = active_tasks_nrs.pop()
-      yield Log(running_task_nr, "E", last_timestamp, core)
-    # Discard the preempted tasks
+def read_events(path, first_dump):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for line_no, row in enumerate(csv.reader(stream), 1):
+            if not row or not row[0].strip():
+                continue
+            tag = row[0].strip()
+            if tag.startswith("# dropped="):
+                raise ValueError(f"{path}:{line_no}: {tag}, capture is incomplete")
+            if tag == "====Log dump end====" and first_dump:
+                break
+            if tag.startswith(("====Log dump", "Connected to ", "Logging task created", "Task ")):
+                continue
+            try:
+                if len(row) not in (3, 4, 6):
+                    raise ValueError("expected 3, 4 or 6 columns")
+                event = Event(*map(int, row))
+                if event.begin not in (0, 1) or event.core not in (None, 0, 1):
+                    raise ValueError("invalid phase or core")
+                if event.task == 0:  # Original logger marks the start of USB output.
+                    if first_dump and event.begin:
+                        break
+                    continue
+                yield event
+            except ValueError as exc:
+                raise ValueError(f"{path}:{line_no}: {exc}") from exc
 
 
-def preempt_logs(logs: Iterable[Log]) -> Iterator[Log]:
-  """Deduce preemption from the logs, and add it"""
-
-  preempted_logs = preempt_logs_internal(logs)
-
-  # Filter out all zero length tasks on each core
-  # Sometimes zero logs are created due to the nature of the code
-  previous_log: Log | None = next(preempted_logs, None)
-
-  if previous_log is None:
-    return
-
-  for log in preempted_logs:
-    if not is_zero_task(previous_log, log):
-      yield previous_log
-      previous_log = log
-    else:
-      # Discard current too
-      print(f"WARNING: task {previous_log.task_nr} begins and ends at the same timestamp ({previous_log.timestamp}) on core {previous_log.core if previous_log.core is not None else 0}, discarding it")
-      previous_log = next(preempted_logs)
-
-  yield previous_log
+def metadata(pid, tid, kind, name):
+    return dict(pid=pid, tid=tid, ph="M", name=kind + "_name", args={"name": name})
 
 
-def process(
-  input_path: Path, output_path: Path, task_names: dict[int, str] | None = None
-) -> None:
-  """Add task 'end' when that is missing.
+def convert(path, pid, label, first_dump=False, task_names=None):
+    events = [metadata(pid, 0, "process", label)]
+    active = {}
+    counts = defaultdict(int)
+    responses = defaultdict(list)
+    legacy = False
+    seen_cores = set()
+    for event in read_events(path, first_dump):
+        task = event.task
+        if event.begin:
+            if task in active:
+                raise ValueError(f"{path}: duplicate start for task {task} at {event.time} ms")
+            active[task] = event
+            continue
 
-  The program perfetto does not properly handle traces, in which
-  the preemption/ending of a task is missing. This adds it.
-  """
+        start = active.pop(task, None)
+        if start is None or start.time > event.time:
+            raise ValueError(f"{path}: unmatched completion for task {task} at {event.time} ms")
+        if (start.core is None) != (event.core is None):
+            raise ValueError(f"{path}: missing core on one boundary of task {task}")
+        if (start.release, start.deadline) != (event.release, event.deadline):
+            raise ValueError(f"{path}: inconsistent timing fields for task {task}")
 
-  with open(input_path, "r") as csvfile:
-    csvreader = csv.reader(csvfile)
-    logs = (extract_log(line) for line in csvreader)
+        release, deadline = start.release, start.deadline
+        if release is None and task in LEGACY_TIMING:
+            legacy = True
+            period, relative = LEGACY_TIMING[task]
+            release = counts[task] * period
+            deadline = release + relative
+            if start.time >= release + period:
+                raise ValueError(f"{path}: ambiguous legacy release for task {task} at {start.time} ms")
+        if release is not None and (release > start.time or deadline < release):
+            raise ValueError(f"{path}: invalid release or deadline for task {task}")
 
-    # Preempt logs
-    preempted_logs = preempt_logs(logs)
+        # Each task gets a lane. A job can finish on a different core after migration.
+        tid = pid * 1000 + task
+        if not counts[task]:
+            name = (task_names or {}).get(task) or f"Task {task}"
+            events.append(metadata(pid, tid, "thread", name))
+        counts[task] += 1
+        args = {"job": counts[task], "start_ms": start.time, "finish_ms": event.time}
+        if start.core is not None:
+            args.update(start_core=start.core, finish_core=event.core)
+            for point, action in ((start, "start"), (event, "finish")):
+                core_tid = pid * 1000 + 900 + point.core
+                if point.core not in seen_cores:
+                    seen_cores.add(point.core)
+                    events.append(metadata(pid, core_tid, "thread", f"Core {point.core} events"))
+                events.append(dict(pid=pid, tid=core_tid, ph="I", s="t", cat="boundary",
+                                   name=f"T{task} {action}", ts=1000 * point.time,
+                                   args={"job": counts[task], "core": point.core}))
+        name = f"T{task} job {counts[task]}"
+        if release is not None:
+            response = event.time - release
+            responses[task].append((response, event.time > deadline))
+            args.update(release_ms=release, deadline_ms=deadline, response_ms=response,
+                        wait_ms=start.time - release, slack_ms=deadline - event.time,
+                        release_source="inferred" if start.release is None else "logged")
+            name += f" · R={response} ms"
+            if event.time > deadline:
+                name += " · LATE"
+            if start.time > release:
+                events.append(dict(pid=pid, tid=tid, ph="X", cat="wait", name="Waiting to start",
+                                   ts=1000 * release, dur=1000 * (start.time - release), args=args))
+        # This interval includes any preemption. Job boundaries cannot locate context switches.
+        events.append(dict(pid=pid, tid=tid, ph="X", cat="job", name=name,
+                           ts=1000 * start.time, dur=1000 * (event.time - start.time), args=args))
 
-    # Lastly, we convert every line to a json output for the tracing tool
-    with open(output_path, mode="w") as jsonfile:
-      jsonfile.write("[\n")
-      for task_nr, phase, timestamp, core in preempted_logs:
-        json_element = f"""\t{{"name": "task {task_nr}","cat": "task","ph": "{phase}","pid": "{task_names[task_nr] or task_nr if task_names is not None and task_nr in task_names else task_nr}","tid": "core {core if core is not None else 0}","ts": {timestamp * 1000}}},\n"""
+    if active:
+        print(f"{path}: omitted unfinished jobs for tasks {sorted(active)}", file=sys.stderr)
+    if not counts:
+        raise ValueError(f"{path}: no complete jobs")
+    if legacy:
+        print(f"{path}: inferring Q5 releases from tick zero and the configured periods", file=sys.stderr)
+    print(f"{label} — observed response times in ms")
+    print("Task   Jobs   Best   Worst   Deadline misses")
+    for task, samples in sorted(responses.items()):
+        times, misses = zip(*samples)
+        print(f"{task:4} {len(times):6} {min(times):6} {max(times):7} {sum(misses):17}")
+    return events
 
-        jsonfile.write(json_element)
-      jsonfile.write("]")
+
+def process(input_path: Path, output_path: Path, task_names=None, *, baseline=None, first_dump=False):
+    if output_path.resolve() in {p.resolve() for p in (input_path, baseline) if p}:
+        raise ValueError("choose a separate JSON output path")
+    events = []
+    if baseline:
+        events.extend(convert(baseline, 1, "Single-core RM", first_dump, task_names))
+    label = "Dual-core RM" if baseline else input_path.stem
+    events.extend(convert(input_path, 2, label, first_dump, task_names))
+    events.sort(key=lambda e: e.get("ts", -1))
+    output_path.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def main() -> None:
-  parser = argparse.ArgumentParser(
-    description="Convert task logs (CSV) to a Perfetto trace (JSON).",
-  )
-  parser.add_argument(
-    "input",
-    type=Path,
-    metavar="INPUT",
-    help="path of the CSV file to read",
-  )
-  parser.add_argument(
-    "output",
-    type=Path,
-    metavar="OUTPUT",
-    nargs="?",
-    default=Path("output.json"),
-    help="path of the JSON file to write (default: output.json)",
-  )
-  args = parser.parse_args()
-
-  process(args.input, args.output, task_names=None)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path, nargs="?", default=Path("output.json"))
+    parser.add_argument("--baseline", type=Path, help="single-core RM CSV for comparison")
+    parser.add_argument("--first-dump", action="store_true", help="use only the first buffered batch")
+    args = parser.parse_args()
+    try:
+        process(args.input, args.output, baseline=args.baseline, first_dump=args.first_dump)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
-  main()
+    main()
