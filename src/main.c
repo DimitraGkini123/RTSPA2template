@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "FreeRTOS.h"
 #include "task.h"
-
+#include "utils/tiebreak.h"
 // Pico W devices use a GPIO on the WIFI chip for the LED,
 // so when building for Pico W, CYW43_WL_GPIO_LED_PIN will be defined
 #ifdef CYW43_WL_GPIO_LED_PIN
@@ -40,10 +40,10 @@
 #define TASK4_WCET 20
 
 // priorities
-#define TASK1_PRIORITY 5
-#define TASK2_PRIORITY 4
-#define TASK3_PRIORITY 3
-#define TASK4_PRIORITY 2
+#define TASK1_PRIORITY 1
+#define TASK2_PRIORITY 1
+#define TASK3_PRIORITY 1
+#define TASK4_PRIORITY 1
 
 
 void Task1( void *pvParameters){
@@ -51,15 +51,19 @@ void Task1( void *pvParameters){
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK1_PERIOD;
     xLastWakeTime = 0;
+
+    TickType_t absoluteDeadline = xLastWakeTime + TASK1_DEADLINE;
+    vTaskTieBreakerSet(absoluteDeadline);
     
     for (;;) {
-        TickType_t deadline = xLastWakeTime + TASK1_DEADLINE;
-
         logEvent(1, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK1_WCET);
         logEvent(1, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
-        xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
+        absoluteDeadline = absoluteDeadline + xFrequency;
+        vTaskTieBreakerSet(absoluteDeadline);
+
+        xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
     }
 }
 
@@ -68,15 +72,19 @@ void Task2( void *pvParameters){
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK2_PERIOD;
     xLastWakeTime = 0;
+
+    TickType_t absoluteDeadline = xLastWakeTime + TASK2_DEADLINE;
+    vTaskTieBreakerSet( absoluteDeadline );
     
     for (;;) {
-        TickType_t deadline = xLastWakeTime + TASK2_DEADLINE;
-
         logEvent(2, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK2_WCET);
         logEvent(2, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+
+        absoluteDeadline = absoluteDeadline + xFrequency;
+        vTaskTieBreakerSet( absoluteDeadline );
+
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
-        
     }
 }
 
@@ -85,15 +93,19 @@ void Task3( void *pvParameters){
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK3_PERIOD;
     xLastWakeTime = 0;
+
+    TickType_t absoluteDeadline = xLastWakeTime + TASK3_DEADLINE;
+    vTaskTieBreakerSet( absoluteDeadline );
     
     for (;;) {
-        TickType_t deadline = xLastWakeTime + TASK3_DEADLINE;
-
         logEvent(3, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK3_WCET);
         logEvent(3, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+
+        absoluteDeadline = absoluteDeadline + xFrequency;
+        vTaskTieBreakerSet( absoluteDeadline );
+
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
-        
     }
 }
 
@@ -102,15 +114,20 @@ void Task4( void *pvParameters){
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK4_PERIOD;
     xLastWakeTime = 0;
+
+    TickType_t absoluteDeadline = xLastWakeTime + TASK4_DEADLINE;
+    vTaskTieBreakerSet( absoluteDeadline );
     
     for (;;) {
-        TickType_t deadline = xLastWakeTime + TASK4_DEADLINE;
-
         logEvent(4, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK4_WCET);
         logEvent(4, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+
+        absoluteDeadline = absoluteDeadline + xFrequency;
+        vTaskTieBreakerSet( absoluteDeadline );
+
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
-      
+
     }
 }
 
