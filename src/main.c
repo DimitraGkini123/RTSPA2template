@@ -40,20 +40,21 @@
 #define TASK4_WCET 20
 
 // priorities
-#define TASK1_PRIORITY 1
-#define TASK2_PRIORITY 1
-#define TASK3_PRIORITY 1
-#define TASK4_PRIORITY 1
+#define TASK1_PRIORITY 3
+#define TASK2_PRIORITY 3
+#define TASK3_PRIORITY 3
+#define TASK4_PRIORITY 3
 
 
 void Task1( void *pvParameters){
-    TickType_t xLastWakeTime;
+    TickType_t xLastWakeTime = 0;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK1_PERIOD;
-    xLastWakeTime = 0;
 
     TickType_t absoluteDeadline = xLastWakeTime + TASK1_DEADLINE;
     vTaskTieBreakerSet(absoluteDeadline);
+    vTaskPrioritySet(NULL, TASK1_PRIORITY-1);
+
     
     for (;;) {
         logEvent(1, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
@@ -68,14 +69,16 @@ void Task1( void *pvParameters){
 }
 
 void Task2( void *pvParameters){
-    TickType_t xLastWakeTime;
+    TickType_t xLastWakeTime = 0;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK2_PERIOD;
-    xLastWakeTime = 0;
 
     TickType_t absoluteDeadline = xLastWakeTime + TASK2_DEADLINE;
-    vTaskTieBreakerSet( absoluteDeadline );
-    
+    vTaskTieBreakerSet(absoluteDeadline);
+    vTaskPrioritySet(NULL, TASK2_PRIORITY-1);
+    //xTaskDelayUntil(&xLastWakeTime, firstRelease);
+
+
     for (;;) {
         logEvent(2, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK2_WCET);
@@ -89,13 +92,13 @@ void Task2( void *pvParameters){
 }
 
 void Task3( void *pvParameters){
-    TickType_t xLastWakeTime;
+    TickType_t xLastWakeTime = 0            ;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK3_PERIOD;
-    xLastWakeTime = 0;
 
     TickType_t absoluteDeadline = xLastWakeTime + TASK3_DEADLINE;
-    vTaskTieBreakerSet( absoluteDeadline );
+    vTaskTieBreakerSet(absoluteDeadline);
+    vTaskPrioritySet(NULL, TASK3_PRIORITY-1);
     
     for (;;) {
         logEvent(3, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
@@ -110,13 +113,13 @@ void Task3( void *pvParameters){
 }
 
 void Task4( void *pvParameters){
-    TickType_t xLastWakeTime;
+    TickType_t xLastWakeTime = 0;
     BaseType_t xWasDelayed;
     const TickType_t xFrequency = TASK4_PERIOD;
-    xLastWakeTime = 0;
 
     TickType_t absoluteDeadline = xLastWakeTime + TASK4_DEADLINE;
-    vTaskTieBreakerSet( absoluteDeadline );
+    vTaskTieBreakerSet(absoluteDeadline);
+    vTaskPrioritySet(NULL, TASK4_PRIORITY-1);
     
     for (;;) {
         logEvent(4, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
