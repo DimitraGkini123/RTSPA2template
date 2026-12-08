@@ -55,9 +55,9 @@ void Task1( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK1_DEADLINE;
 
-        logJobEvent(1, JOB_START, xLastWakeTime, deadline);
+        logEvent(1, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK1_WCET);
-        logJobEvent(1, JOB_COMPLETION, xLastWakeTime, deadline);
+        logEvent(1, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
     }
@@ -72,9 +72,9 @@ void Task2( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK2_DEADLINE;
 
-        logJobEvent(2, JOB_START, xLastWakeTime, deadline);
+        logEvent(2, JOB_START,(uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK2_WCET);
-        logJobEvent(2, JOB_COMPLETION, xLastWakeTime, deadline);
+        logEvent(2, JOB_COMPLETION,(uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
     }
@@ -89,9 +89,9 @@ void Task3( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK3_DEADLINE;
 
-        logJobEvent(3, JOB_START, xLastWakeTime, deadline);
+        logEvent(3, JOB_START,(uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK3_WCET);
-        logJobEvent(3, JOB_COMPLETION, xLastWakeTime, deadline);
+        logEvent(3, JOB_COMPLETION,(uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
         
     }
@@ -106,9 +106,9 @@ void Task4( void *pvParameters){
     for (;;) {
         TickType_t deadline = xLastWakeTime + TASK4_DEADLINE;
 
-        logJobEvent(4, JOB_START, xLastWakeTime, deadline);
+        logEvent(4, JOB_START,(uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         busyDelay(TASK4_WCET);
-        logJobEvent(4, JOB_COMPLETION, xLastWakeTime, deadline);
+        logEvent(4, JOB_COMPLETION,(uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
         xWasDelayed = xTaskDelayUntil( &xLastWakeTime, xFrequency );
       
     }
@@ -126,10 +126,23 @@ int main() {
         printf("Wi-Fi init failed");
         return -1;
     }   
-    xTaskCreate(Task1, "Task1", 8192, NULL, TASK1_PRIORITY, NULL);
-    xTaskCreate(Task2, "Task2", 8192, NULL, TASK2_PRIORITY, NULL);
-    xTaskCreate(Task3, "Task3", 8192, NULL, TASK3_PRIORITY, NULL);
-    xTaskCreate(Task4, "Task4", 8192, NULL, TASK4_PRIORITY, NULL);
+    TaskHandle_t task1Handle;
+    TaskHandle_t task2Handle;
+    TaskHandle_t task3Handle;
+    TaskHandle_t task4Handle;
+
+    xTaskCreate(Task1, "Task1", 8192, NULL, TASK1_PRIORITY, &task1Handle);
+    xTaskCreate(Task2, "Task2", 8192, NULL, TASK2_PRIORITY, &task2Handle);
+    xTaskCreate(Task3, "Task3", 8192, NULL, TASK3_PRIORITY, &task3Handle);
+    xTaskCreate(Task4, "Task4", 8192, NULL, TASK4_PRIORITY, &task4Handle);
+
+    // Assign tasks to Core 0
+    vTaskCoreAffinitySet(task1Handle, (1U << 0));
+    vTaskCoreAffinitySet(task3Handle, (1U << 0));
+
+    // Assign tasks to Core 1
+    vTaskCoreAffinitySet(task2Handle, (1U << 1));
+    vTaskCoreAffinitySet(task4Handle, (1U << 1));
 
     initLogger();
     vTaskStartScheduler();

@@ -1,105 +1,100 @@
+#include "FreeRTOS.h"
+#include "task.h"
+#include "semphr.h"
 #include "utils/traces/traces.h"
 #include "pico/platform.h"
+#include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 
-typedef struct {
-    uint32_t timeMs;
-    uint32_t releaseMs;
-    uint32_t deadlineMs;
-    uint32_t task;
-    uint8_t event;
-    uint8_t core;
-    bool periodic;
-} LogEntry;
+int32_t logArray[MAX_LOG_SIZE][4];
+volatile uint32_t logIndex = 0;
+SemaphoreHandle_t logMutex = NULL;
+SemaphoreHandle_t logSemaphore = NULL;
+bool isFull = false;
 
-static LogEntry buffers[2][MAX_LOG_SIZE];
-static unsigned activeBuffer;
-static unsigned count;
-static unsigned dropped;
-static SemaphoreHandle_t logSemaphore;
-
-static void appendEvent(LogEntry entry)
-{
-    if (!logSemaphore) {
-        return;
-    }
-
-    // Sample the core and timestamp together, and publish the whole row atomically.
-    taskENTER_CRITICAL();
-    if (entry.periodic) {
-        entry.timeMs = xTaskGetTickCount() * portTICK_PERIOD_MS;
-    }
-    entry.core = get_core_num();
-    if (count < MAX_LOG_SIZE) {
-        buffers[activeBuffer][count++] = entry;
-    } else {
-        dropped++;
-    }
-    bool notify = count == LOG_WATERMARK;
-    taskEXIT_CRITICAL();
-
-    if (notify) {
-        xSemaphoreGive(logSemaphore);
-    }
-}
-
-void logJobEvent(uint32_t taskNum, EventType event, TickType_t release, TickType_t deadline)
-{
-    appendEvent((LogEntry) {
-        .task = taskNum, .event = event, .periodic = true,
-        .releaseMs = release * portTICK_PERIOD_MS,
-        .deadlineMs = deadline * portTICK_PERIOD_MS,
-    });
+void resetLogger() {
+    logIndex = 0;
+    isFull = false;
 }
 
 void logEvent(uint32_t taskNum, EventType event, uint32_t timestamp)
 {
-    appendEvent((LogEntry) {.task = taskNum, .event = event, .timeMs = timestamp});
-}
-
-static void vLoggingTask(void *parameters)
-{
-    for (;;) {
-        xSemaphoreTake(logSemaphore, pdMS_TO_TICKS(LOGGING_PERIOD_MS));
-
-        // Switch buffers before USB output so new events enter the next batch.
-        taskENTER_CRITICAL();
-        const LogEntry *batch = buffers[activeBuffer];
-        unsigned size = count;
-        unsigned lost = dropped;
-        activeBuffer ^= 1;
-        count = 0;
-        dropped = 0;
-        taskEXIT_CRITICAL();
-
-        if (size == 0) {
-            continue;
-        }
-        printf("====Log dump start====\n");
-        if (lost) {
-            printf("# dropped=%u\n", lost);
-        }
-        for (unsigned i = 0; i < size; i++) {
-            const LogEntry *e = &batch[i];
-            if (e->periodic) {
-                printf("%u,%u,%u,%u,%u,%u\n", (unsigned)e->task, e->event,
-                       (unsigned)e->timeMs, e->core, (unsigned)e->releaseMs,
-                       (unsigned)e->deadlineMs);
-            } else {
-                printf("%u,%u,%u,%u\n", (unsigned)e->task, e->event,
-                       (unsigned)e->timeMs, e->core);
-            }
-        }
-        printf("====Log dump end====\n");
-    }
-}
-
-void initLogger(void)
-{
-    logSemaphore = xSemaphoreCreateBinary();
-    if (!logSemaphore || xTaskCreate(vLoggingTask, "Logging Task", 8192, NULL, 1, NULL) != pdPASS) {
-        printf("Failed to initialize logger\n");
+    if (logMutex == NULL) {
         return;
     }
+    if (logIndex < MAX_LOG_SIZE){
+        if (xSemaphoreTake(logMutex, portMAX_DELAY) == pdTRUE) {
+            int core = get_core_num();
+            logArray[logIndex][0] = taskNum;
+            logArray[logIndex][1] = event;
+            logArray[logIndex][2] = timestamp; 
+            logArray[logIndex][3] = core;  // Store the core number in the log array
+
+            logIndex++;  // Increment the log index 
+            xSemaphoreGive(logMutex);
+            // Check if watermark is reached
+            if (logIndex == LOG_WATERMARK) {
+                isFull = true;
+                xSemaphoreGive(logSemaphore);
+            }
+        }
+    }
+    else {
+        isFull = true;
+        xSemaphoreGive(logSemaphore);
+    }
+}
+
+void vLoggingTask(void *pvParameters) {
+    const uint32_t taskID = 0;
+    TickType_t xLastWakeTime = xTaskGetTickCount();  
+    const TickType_t xExecutionPeriod = pdMS_TO_TICKS(LOGGING_PERIOD_MS);
+    for (;;) {
+        // Wait until either the semaphore is given or the timeout occurs
+        xSemaphoreTake(logSemaphore, xExecutionPeriod);
+        // record the time at which the task started the execution of a job
+        logEvent(taskID, JOB_START, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+        // Print the logs. Minimize the amount of time the mutex is held
+        printf("====Log dump start====\n");
+        uint32_t i = 0;
+        for (; i < logIndex-1; i++) {
+            printf("%d,%d,%d,%d\n", logArray[i][0], logArray[i][1], logArray[i][2], logArray[i][3]);
+        }
+        // take the mutex only for the last entry to avoid holding it for too long
+        // note that in most cases it will only be needed for the last entry
+        // but in case of high logging frequency, there may have been new entries added
+        // since we last checked `logIndex`
+        if (xSemaphoreTake(logMutex, portMAX_DELAY) == pdTRUE) {
+            for (; i < logIndex; i++) {
+                printf("%d,%d,%d,%d\n", logArray[i][0], logArray[i][1], logArray[i][2], logArray[i][3]);
+            }
+            printf("====Log dump end====\n");
+            resetLogger();
+            xSemaphoreGive(logMutex);
+        }
+        // record the time at which the task completed the execution of a job
+        logEvent(taskID, JOB_COMPLETION, (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS));
+    }
+    vTaskDelete(NULL);
+}
+
+void initLogger() {
+    // Create the mutex only once during initialization
+    logMutex = xSemaphoreCreateMutex();    
+    if (logMutex == NULL) {
+        printf("Failed to create log mutex!\n");
+        return;
+    }
+    logSemaphore = xSemaphoreCreateBinary();
+    if (logSemaphore == NULL) {
+        printf("Failed to create log semaphore!\n");
+        return;
+    }
+    if (xSemaphoreTake(logMutex, portMAX_DELAY) == pdTRUE) {
+        resetLogger();
+        xSemaphoreGive(logMutex);
+    }
+    xTaskCreate(vLoggingTask, "Logging Task", 8192, NULL, configMAX_PRIORITIES - 1, NULL);
     printf("Logging task created\n");
 }
